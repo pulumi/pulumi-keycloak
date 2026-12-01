@@ -80,18 +80,10 @@ The Pulumi Provider currently supports the following authentication methods:
 Additionally, the Pulumi Provider also supports using an mTLS client certificate to access Keycloak.
 ### Example Usage (client credentials grant - client secret)
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    keycloak:clientId:
-        value: pulumi
-    keycloak:clientSecret:
-        value: 884e0f95-0f42-4a63-9b1f-94274655669e
-    keycloak:url:
-        value: http://localhost:8080
-
+```bash
+pulumi config set keycloak:clientId pulumi
+pulumi config set keycloak:clientSecret 884e0f95-0f42-4a63-9b1f-94274655669e
+pulumi config set keycloak:url http://localhost:8080
 ```
 ### Example Usage (client credentials grant - signed JWT token)
 
@@ -100,46 +92,22 @@ There are three ways of providing a signed JWT token:
 - As a path to a file containing the token (using `jwtTokenFile`)
 - As a dynamically generated token (using `jwtSigningAlg` and `jwtSigningKey`)
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    keycloak:clientId:
-        value: pulumi
-    keycloak:jwtToken:
-        value: <signed-jwt-token>
-    keycloak:url:
-        value: http://localhost:8080
-
+```bash
+pulumi config set keycloak:clientId pulumi
+pulumi config set --secret keycloak:jwtToken '<signed-jwt-token>'
+pulumi config set keycloak:url http://localhost:8080
 ```
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    keycloak:clientId:
-        value: pulumi
-    keycloak:jwtTokenFile:
-        value: /path/to/signed-jwt-token
-    keycloak:url:
-        value: http://localhost:8080
-
+```bash
+pulumi config set keycloak:clientId pulumi
+pulumi config set keycloak:jwtTokenFile /path/to/signed-jwt-token
+pulumi config set keycloak:url http://localhost:8080
 ```
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    keycloak:clientId:
-        value: pulumi
-    keycloak:jwtSigningKey:
-        value: <pem-formatted-private-key>
-    keycloak:url:
-        value: http://localhost:8080
-
+```bash
+pulumi config set keycloak:clientId pulumi
+pulumi config set --secret keycloak:jwtSigningKey '<pem-formatted-private-key>'
+pulumi config set keycloak:url http://localhost:8080
 ```
 
 This type of configuration can be either used with the "Signed JWT" or with "Signed JWT - Federated" Client Authenticators, such as [Kubernetes Service Accounts Tokens](https://www.keycloak.org/docs/latest/server_admin/index.html#_identity_broker_kubernetes). Check the [Confidential client credentials](https://www.keycloak.org/docs/latest/server_admin/index.html#_client-credentials) Keycloak Admin Guide for more details.
@@ -149,57 +117,28 @@ Note: If a Signed JWT Token is provided, it will be used for authentication even
 Note: As per [RFC 7523](https://datatracker.ietf.org/doc/html/rfc7523), sending the `clientId` is optional when a pre-signed JWT is provided via `jwtToken` or `jwtTokenFile`, because the client identity is embedded in the JWT itself. However, when using `jwtSigningKey`, the provider generates the client assertion and still requires `clientId` in order to populate the JWT `iss` and `sub` claims. This distinction is particularly useful in Kubernetes environments where the JWT `sub` claim may not match the Keycloak client ID.
 ### Example Usage (password grant)
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    keycloak:clientId:
-        value: admin-cli
-    keycloak:password:
-        value: password
-    keycloak:url:
-        value: http://localhost:8080
-    keycloak:username:
-        value: keycloak
-
+```bash
+pulumi config set keycloak:clientId admin-cli
+pulumi config set keycloak:username keycloak
+pulumi config set keycloak:password password
+pulumi config set keycloak:url http://localhost:8080
 ```
 ### Example Usage (provided Token)
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    keycloak:accessToken:
-        value: <encoded-access-token-here>
-    keycloak:clientId:
-        value: admin-cli
-    keycloak:url:
-        value: http://localhost:8080
-
+```bash
+pulumi config set keycloak:clientId admin-cli
+pulumi config set keycloak:accessToken '<encoded-access-token-here>'
+pulumi config set keycloak:url http://localhost:8080
 ```
 ### Example Usage (mTLS Certificate)
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    keycloak:clientId:
-        value: pulumi
-    keycloak:clientSecret:
-        value: 884e0f95-0f42-4a63-9b1f-94274655669e
-    keycloak:jwtSigningKey:
-        value: <pem-formatted-private-key>
-    keycloak:rootCaCertificate:
-        value: <pem-formatted-server-certificate>
-    keycloak:tlsClientCertificate:
-        value: <pem-formatted-client-certificate>
-    keycloak:tlsClientPrivateKey:
-        value: <pem-formatted-client-key>
-    keycloak:url:
-        value: https://localhost:8443
-
+```bash
+pulumi config set keycloak:clientId pulumi
+pulumi config set keycloak:clientSecret 884e0f95-0f42-4a63-9b1f-94274655669e
+pulumi config set --secret keycloak:jwtSigningKey '<pem-formatted-private-key>'
+pulumi config set keycloak:tlsClientCertificate '<pem-formatted-client-certificate>'
+pulumi config set keycloak:tlsClientPrivateKey '<pem-formatted-client-key>'
+pulumi config set keycloak:rootCaCertificate '<pem-formatted-server-certificate>'
+pulumi config set keycloak:url https://localhost:8443
 ```
 ## Configuration Reference
 
@@ -251,22 +190,12 @@ the warning using one of the following options:
    this with a tool such as [Renovate](https://docs.renovatebot.com/) lets you keep the pinned version in sync with your
    Keycloak deployment automatically:
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    keycloak:clientId:
-        value: pulumi
-    keycloak:clientSecret:
-        value: your-client-secret
-    keycloak:keycloakVersion:
-        value: 26.4.7
-    keycloak:realm:
-        value: my-realm
-    keycloak:url:
-        value: https://keycloak.example.com
-
+```bash
+pulumi config set keycloak:clientId pulumi
+pulumi config set keycloak:clientSecret your-client-secret
+pulumi config set keycloak:url https://keycloak.example.com
+pulumi config set keycloak:realm my-realm
+pulumi config set keycloak:keycloakVersion 26.4.7
 ```
 
 Or via the environment variable:

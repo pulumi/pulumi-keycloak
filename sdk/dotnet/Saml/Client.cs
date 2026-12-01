@@ -317,12 +317,14 @@ namespace Pulumi.Keycloak.Saml
         /// If documents or assertions from the client are signed, this private key will be used to verify the signature.
         /// </summary>
         [Output("signingPrivateKey")]
+        [Obsolete(@"Keycloak starting 26.8 does not need the SAML client's private key. Remove SigningPrivateKey from your configuration and configure only signing_certificate. ")]
         public Output<string> SigningPrivateKey { get; private set; } = null!;
 
         /// <summary>
         /// (Computed) The sha1sum fingerprint of the signing private key. If the signing private key is not in correct base64 format, this will be left empty.
         /// </summary>
         [Output("signingPrivateKeySha1")]
+        [Obsolete(@"Deprecated together with SigningPrivateKey since Keycloak 26.8. Remove references to this attribute and manage the private key outside of Keycloak ")]
         public Output<string> SigningPrivateKeySha1 { get; private set; } = null!;
 
         /// <summary>
@@ -931,6 +933,7 @@ namespace Pulumi.Keycloak.Saml
         /// (Computed) The sha1sum fingerprint of the signing private key. If the signing private key is not in correct base64 format, this will be left empty.
         /// </summary>
         [Input("signingPrivateKeySha1")]
+        [Obsolete(@"Deprecated together with SigningPrivateKey since Keycloak 26.8. Remove references to this attribute and manage the private key outside of Keycloak ")]
         public Input<string>? SigningPrivateKeySha1 { get; set; }
 
         [Input("validRedirectUris")]
