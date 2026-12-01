@@ -52,6 +52,7 @@ namespace Pulumi.Keycloak.Outputs
         /// <summary>
         /// Either Yes or No
         /// </summary>
+        [Obsolete(@"Deprecated by Keycloak in favor of discoverable_credential. This attribute is only used when DiscoverableCredential is left as ""not specified"" and is planned to be removed in a future Keycloak version.")]
         public readonly string? RequireResidentKey;
         /// <summary>
         /// Keycloak lists ES256, ES384, ES512, RS256, RS384, RS512, RS1 at the time of writing
@@ -103,7 +104,9 @@ namespace Pulumi.Keycloak.Outputs
             ExtraOrigins = extraOrigins;
             RelyingPartyEntityName = relyingPartyEntityName;
             RelyingPartyId = relyingPartyId;
+#pragma warning disable CS0618
             RequireResidentKey = requireResidentKey;
+#pragma warning restore CS0618
             SignatureAlgorithms = signatureAlgorithms;
             SignatureAlgorithmsOrdereds = signatureAlgorithmsOrdereds;
             UserVerificationRequirement = userVerificationRequirement;

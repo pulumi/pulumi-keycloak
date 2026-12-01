@@ -100,6 +100,7 @@ namespace Pulumi.Keycloak
         /// **Deprecated** The internal id of the realm this component is attached to. This is now resolved automatically, so it no longer needs to be set, even when the realm's `InternalId` differs from its name. This attribute will be removed in a future release.
         /// </summary>
         [Output("parentId")]
+        [Obsolete(@"Keycloak resolves the parent of realm components automatically, so this attribute no longer needs to be set. It will be removed in a future release.")]
         public Output<string> ParentId { get; private set; } = null!;
 
         /// <summary>
@@ -218,6 +219,7 @@ namespace Pulumi.Keycloak
         /// **Deprecated** The internal id of the realm this component is attached to. This is now resolved automatically, so it no longer needs to be set, even when the realm's `InternalId` differs from its name. This attribute will be removed in a future release.
         /// </summary>
         [Input("parentId")]
+        [Obsolete(@"Keycloak resolves the parent of realm components automatically, so this attribute no longer needs to be set. It will be removed in a future release.")]
         public Input<string>? ParentId { get; set; }
 
         /// <summary>
@@ -298,6 +300,7 @@ namespace Pulumi.Keycloak
         /// **Deprecated** The internal id of the realm this component is attached to. This is now resolved automatically, so it no longer needs to be set, even when the realm's `InternalId` differs from its name. This attribute will be removed in a future release.
         /// </summary>
         [Input("parentId")]
+        [Obsolete(@"Keycloak resolves the parent of realm components automatically, so this attribute no longer needs to be set. It will be removed in a future release.")]
         public Input<string>? ParentId { get; set; }
 
         /// <summary>

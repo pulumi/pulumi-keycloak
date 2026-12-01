@@ -65,6 +65,7 @@ namespace Pulumi.Keycloak.Inputs
         /// Either Yes or No
         /// </summary>
         [Input("requireResidentKey", required: true)]
+        [Obsolete(@"Deprecated by Keycloak in favor of discoverable_credential. This attribute is only used when DiscoverableCredential is left as ""not specified"" and is planned to be removed in a future Keycloak version.")]
         public Input<string> RequireResidentKey { get; set; } = null!;
 
         [Input("signatureAlgorithms", required: true)]
