@@ -167,10 +167,10 @@ def get_role(client_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         realm_id=pulumi.get(__ret__, 'realm_id'),
         realm_internal_id=pulumi.get(__ret__, 'realm_internal_id'))
-def get_role_output(client_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_role_output(client_id: pulumi.Input[Optional[_builtins.str]] = None,
                     name: pulumi.Input[Optional[_builtins.str]] = None,
-                    realm_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    realm_internal_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                    realm_id: pulumi.Input[Optional[_builtins.str]] = None,
+                    realm_internal_id: pulumi.Input[Optional[_builtins.str]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRoleResult]:
     """
     This data source can be used to fetch properties of a Keycloak role for

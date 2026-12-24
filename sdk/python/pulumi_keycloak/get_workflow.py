@@ -193,8 +193,8 @@ def get_workflow(name: Optional[_builtins.str] = None,
         states=pulumi.get(__ret__, 'states'),
         steps=pulumi.get(__ret__, 'steps'))
 def get_workflow_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                        realm: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        realm_internal_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                        realm: pulumi.Input[Optional[_builtins.str]] = None,
+                        realm_internal_id: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkflowResult]:
     """
     This data source can be used to fetch properties of a Keycloak workflow for

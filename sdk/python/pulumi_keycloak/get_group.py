@@ -207,12 +207,12 @@ def get_group(description: Optional[_builtins.str] = None,
         path=pulumi.get(__ret__, 'path'),
         realm_id=pulumi.get(__ret__, 'realm_id'),
         realm_internal_id=pulumi.get(__ret__, 'realm_internal_id'))
-def get_group_output(description: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     group_path: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     organization_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     realm_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     realm_internal_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_group_output(description: pulumi.Input[Optional[_builtins.str]] = None,
+                     group_path: pulumi.Input[Optional[_builtins.str]] = None,
+                     name: pulumi.Input[Optional[_builtins.str]] = None,
+                     organization_id: pulumi.Input[Optional[_builtins.str]] = None,
+                     realm_id: pulumi.Input[Optional[_builtins.str]] = None,
+                     realm_internal_id: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGroupResult]:
     """
     This data source can be used to fetch properties of a Keycloak group for

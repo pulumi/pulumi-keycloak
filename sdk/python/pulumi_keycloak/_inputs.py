@@ -3061,55 +3061,55 @@ class WorkflowStepArgs:
 
 
 class GetRealmInternationalizationArgsDict(TypedDict):
-    default_locale: _builtins.str
-    supported_locales: Sequence[_builtins.str]
+    default_locale: pulumi.Input[_builtins.str]
+    supported_locales: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
 
 @pulumi.input_type
 class GetRealmInternationalizationArgs:
     def __init__(__self__, *,
-                 default_locale: _builtins.str,
-                 supported_locales: Sequence[_builtins.str]):
+                 default_locale: pulumi.Input[_builtins.str],
+                 supported_locales: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(__self__, "default_locale", default_locale)
         pulumi.set(__self__, "supported_locales", supported_locales)
 
     @_builtins.property
     @pulumi.getter(name="defaultLocale")
-    def default_locale(self) -> _builtins.str:
+    def default_locale(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "default_locale")
 
     @default_locale.setter
-    def default_locale(self, value: _builtins.str):
+    def default_locale(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "default_locale", value)
 
     @_builtins.property
     @pulumi.getter(name="supportedLocales")
-    def supported_locales(self) -> Sequence[_builtins.str]:
+    def supported_locales(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "supported_locales")
 
     @supported_locales.setter
-    def supported_locales(self, value: Sequence[_builtins.str]):
+    def supported_locales(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "supported_locales", value)
 
 
 class GetRealmOtpPolicyArgsDict(TypedDict):
-    algorithm: _builtins.str
-    code_reusable: _builtins.bool
-    digits: _builtins.int
-    initial_counter: _builtins.int
-    look_ahead_window: _builtins.int
-    period: _builtins.int
-    type: _builtins.str
+    algorithm: pulumi.Input[_builtins.str]
+    code_reusable: pulumi.Input[_builtins.bool]
+    digits: pulumi.Input[_builtins.int]
+    initial_counter: pulumi.Input[_builtins.int]
+    look_ahead_window: pulumi.Input[_builtins.int]
+    period: pulumi.Input[_builtins.int]
+    type: pulumi.Input[_builtins.str]
 
 @pulumi.input_type
 class GetRealmOtpPolicyArgs:
     def __init__(__self__, *,
-                 algorithm: _builtins.str,
-                 code_reusable: _builtins.bool,
-                 digits: _builtins.int,
-                 initial_counter: _builtins.int,
-                 look_ahead_window: _builtins.int,
-                 period: _builtins.int,
-                 type: _builtins.str):
+                 algorithm: pulumi.Input[_builtins.str],
+                 code_reusable: pulumi.Input[_builtins.bool],
+                 digits: pulumi.Input[_builtins.int],
+                 initial_counter: pulumi.Input[_builtins.int],
+                 look_ahead_window: pulumi.Input[_builtins.int],
+                 period: pulumi.Input[_builtins.int],
+                 type: pulumi.Input[_builtins.str]):
         pulumi.set(__self__, "algorithm", algorithm)
         pulumi.set(__self__, "code_reusable", code_reusable)
         pulumi.set(__self__, "digits", digits)
@@ -3120,120 +3120,120 @@ class GetRealmOtpPolicyArgs:
 
     @_builtins.property
     @pulumi.getter
-    def algorithm(self) -> _builtins.str:
+    def algorithm(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "algorithm")
 
     @algorithm.setter
-    def algorithm(self, value: _builtins.str):
+    def algorithm(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "algorithm", value)
 
     @_builtins.property
     @pulumi.getter(name="codeReusable")
-    def code_reusable(self) -> _builtins.bool:
+    def code_reusable(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "code_reusable")
 
     @code_reusable.setter
-    def code_reusable(self, value: _builtins.bool):
+    def code_reusable(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "code_reusable", value)
 
     @_builtins.property
     @pulumi.getter
-    def digits(self) -> _builtins.int:
+    def digits(self) -> pulumi.Input[_builtins.int]:
         return pulumi.get(self, "digits")
 
     @digits.setter
-    def digits(self, value: _builtins.int):
+    def digits(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "digits", value)
 
     @_builtins.property
     @pulumi.getter(name="initialCounter")
-    def initial_counter(self) -> _builtins.int:
+    def initial_counter(self) -> pulumi.Input[_builtins.int]:
         return pulumi.get(self, "initial_counter")
 
     @initial_counter.setter
-    def initial_counter(self, value: _builtins.int):
+    def initial_counter(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "initial_counter", value)
 
     @_builtins.property
     @pulumi.getter(name="lookAheadWindow")
-    def look_ahead_window(self) -> _builtins.int:
+    def look_ahead_window(self) -> pulumi.Input[_builtins.int]:
         return pulumi.get(self, "look_ahead_window")
 
     @look_ahead_window.setter
-    def look_ahead_window(self, value: _builtins.int):
+    def look_ahead_window(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "look_ahead_window", value)
 
     @_builtins.property
     @pulumi.getter
-    def period(self) -> _builtins.int:
+    def period(self) -> pulumi.Input[_builtins.int]:
         return pulumi.get(self, "period")
 
     @period.setter
-    def period(self, value: _builtins.int):
+    def period(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "period", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
 
 class GetRealmSecurityDefenseArgsDict(TypedDict):
-    brute_force_detections: Sequence['GetRealmSecurityDefenseBruteForceDetectionArgsDict']
-    headers: Sequence['GetRealmSecurityDefenseHeaderArgsDict']
+    brute_force_detections: pulumi.Input[Sequence[pulumi.Input['GetRealmSecurityDefenseBruteForceDetectionArgsDict']]]
+    headers: pulumi.Input[Sequence[pulumi.Input['GetRealmSecurityDefenseHeaderArgsDict']]]
 
 @pulumi.input_type
 class GetRealmSecurityDefenseArgs:
     def __init__(__self__, *,
-                 brute_force_detections: Sequence['GetRealmSecurityDefenseBruteForceDetectionArgs'],
-                 headers: Sequence['GetRealmSecurityDefenseHeaderArgs']):
+                 brute_force_detections: pulumi.Input[Sequence[pulumi.Input['GetRealmSecurityDefenseBruteForceDetectionArgs']]],
+                 headers: pulumi.Input[Sequence[pulumi.Input['GetRealmSecurityDefenseHeaderArgs']]]):
         pulumi.set(__self__, "brute_force_detections", brute_force_detections)
         pulumi.set(__self__, "headers", headers)
 
     @_builtins.property
     @pulumi.getter(name="bruteForceDetections")
-    def brute_force_detections(self) -> Sequence['GetRealmSecurityDefenseBruteForceDetectionArgs']:
+    def brute_force_detections(self) -> pulumi.Input[Sequence[pulumi.Input['GetRealmSecurityDefenseBruteForceDetectionArgs']]]:
         return pulumi.get(self, "brute_force_detections")
 
     @brute_force_detections.setter
-    def brute_force_detections(self, value: Sequence['GetRealmSecurityDefenseBruteForceDetectionArgs']):
+    def brute_force_detections(self, value: pulumi.Input[Sequence[pulumi.Input['GetRealmSecurityDefenseBruteForceDetectionArgs']]]):
         pulumi.set(self, "brute_force_detections", value)
 
     @_builtins.property
     @pulumi.getter
-    def headers(self) -> Sequence['GetRealmSecurityDefenseHeaderArgs']:
+    def headers(self) -> pulumi.Input[Sequence[pulumi.Input['GetRealmSecurityDefenseHeaderArgs']]]:
         return pulumi.get(self, "headers")
 
     @headers.setter
-    def headers(self, value: Sequence['GetRealmSecurityDefenseHeaderArgs']):
+    def headers(self, value: pulumi.Input[Sequence[pulumi.Input['GetRealmSecurityDefenseHeaderArgs']]]):
         pulumi.set(self, "headers", value)
 
 
 class GetRealmSecurityDefenseBruteForceDetectionArgsDict(TypedDict):
-    failure_reset_time_seconds: _builtins.int
-    max_failure_wait_seconds: _builtins.int
-    max_login_failures: _builtins.int
-    max_temporary_lockouts: _builtins.int
-    minimum_quick_login_wait_seconds: _builtins.int
-    permanent_lockout: _builtins.bool
-    quick_login_check_milli_seconds: _builtins.int
-    wait_increment_seconds: _builtins.int
+    failure_reset_time_seconds: pulumi.Input[_builtins.int]
+    max_failure_wait_seconds: pulumi.Input[_builtins.int]
+    max_login_failures: pulumi.Input[_builtins.int]
+    max_temporary_lockouts: pulumi.Input[_builtins.int]
+    minimum_quick_login_wait_seconds: pulumi.Input[_builtins.int]
+    permanent_lockout: pulumi.Input[_builtins.bool]
+    quick_login_check_milli_seconds: pulumi.Input[_builtins.int]
+    wait_increment_seconds: pulumi.Input[_builtins.int]
 
 @pulumi.input_type
 class GetRealmSecurityDefenseBruteForceDetectionArgs:
     def __init__(__self__, *,
-                 failure_reset_time_seconds: _builtins.int,
-                 max_failure_wait_seconds: _builtins.int,
-                 max_login_failures: _builtins.int,
-                 max_temporary_lockouts: _builtins.int,
-                 minimum_quick_login_wait_seconds: _builtins.int,
-                 permanent_lockout: _builtins.bool,
-                 quick_login_check_milli_seconds: _builtins.int,
-                 wait_increment_seconds: _builtins.int):
+                 failure_reset_time_seconds: pulumi.Input[_builtins.int],
+                 max_failure_wait_seconds: pulumi.Input[_builtins.int],
+                 max_login_failures: pulumi.Input[_builtins.int],
+                 max_temporary_lockouts: pulumi.Input[_builtins.int],
+                 minimum_quick_login_wait_seconds: pulumi.Input[_builtins.int],
+                 permanent_lockout: pulumi.Input[_builtins.bool],
+                 quick_login_check_milli_seconds: pulumi.Input[_builtins.int],
+                 wait_increment_seconds: pulumi.Input[_builtins.int]):
         pulumi.set(__self__, "failure_reset_time_seconds", failure_reset_time_seconds)
         pulumi.set(__self__, "max_failure_wait_seconds", max_failure_wait_seconds)
         pulumi.set(__self__, "max_login_failures", max_login_failures)
@@ -3245,98 +3245,98 @@ class GetRealmSecurityDefenseBruteForceDetectionArgs:
 
     @_builtins.property
     @pulumi.getter(name="failureResetTimeSeconds")
-    def failure_reset_time_seconds(self) -> _builtins.int:
+    def failure_reset_time_seconds(self) -> pulumi.Input[_builtins.int]:
         return pulumi.get(self, "failure_reset_time_seconds")
 
     @failure_reset_time_seconds.setter
-    def failure_reset_time_seconds(self, value: _builtins.int):
+    def failure_reset_time_seconds(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "failure_reset_time_seconds", value)
 
     @_builtins.property
     @pulumi.getter(name="maxFailureWaitSeconds")
-    def max_failure_wait_seconds(self) -> _builtins.int:
+    def max_failure_wait_seconds(self) -> pulumi.Input[_builtins.int]:
         return pulumi.get(self, "max_failure_wait_seconds")
 
     @max_failure_wait_seconds.setter
-    def max_failure_wait_seconds(self, value: _builtins.int):
+    def max_failure_wait_seconds(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "max_failure_wait_seconds", value)
 
     @_builtins.property
     @pulumi.getter(name="maxLoginFailures")
-    def max_login_failures(self) -> _builtins.int:
+    def max_login_failures(self) -> pulumi.Input[_builtins.int]:
         return pulumi.get(self, "max_login_failures")
 
     @max_login_failures.setter
-    def max_login_failures(self, value: _builtins.int):
+    def max_login_failures(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "max_login_failures", value)
 
     @_builtins.property
     @pulumi.getter(name="maxTemporaryLockouts")
-    def max_temporary_lockouts(self) -> _builtins.int:
+    def max_temporary_lockouts(self) -> pulumi.Input[_builtins.int]:
         return pulumi.get(self, "max_temporary_lockouts")
 
     @max_temporary_lockouts.setter
-    def max_temporary_lockouts(self, value: _builtins.int):
+    def max_temporary_lockouts(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "max_temporary_lockouts", value)
 
     @_builtins.property
     @pulumi.getter(name="minimumQuickLoginWaitSeconds")
-    def minimum_quick_login_wait_seconds(self) -> _builtins.int:
+    def minimum_quick_login_wait_seconds(self) -> pulumi.Input[_builtins.int]:
         return pulumi.get(self, "minimum_quick_login_wait_seconds")
 
     @minimum_quick_login_wait_seconds.setter
-    def minimum_quick_login_wait_seconds(self, value: _builtins.int):
+    def minimum_quick_login_wait_seconds(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "minimum_quick_login_wait_seconds", value)
 
     @_builtins.property
     @pulumi.getter(name="permanentLockout")
-    def permanent_lockout(self) -> _builtins.bool:
+    def permanent_lockout(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "permanent_lockout")
 
     @permanent_lockout.setter
-    def permanent_lockout(self, value: _builtins.bool):
+    def permanent_lockout(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "permanent_lockout", value)
 
     @_builtins.property
     @pulumi.getter(name="quickLoginCheckMilliSeconds")
-    def quick_login_check_milli_seconds(self) -> _builtins.int:
+    def quick_login_check_milli_seconds(self) -> pulumi.Input[_builtins.int]:
         return pulumi.get(self, "quick_login_check_milli_seconds")
 
     @quick_login_check_milli_seconds.setter
-    def quick_login_check_milli_seconds(self, value: _builtins.int):
+    def quick_login_check_milli_seconds(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "quick_login_check_milli_seconds", value)
 
     @_builtins.property
     @pulumi.getter(name="waitIncrementSeconds")
-    def wait_increment_seconds(self) -> _builtins.int:
+    def wait_increment_seconds(self) -> pulumi.Input[_builtins.int]:
         return pulumi.get(self, "wait_increment_seconds")
 
     @wait_increment_seconds.setter
-    def wait_increment_seconds(self, value: _builtins.int):
+    def wait_increment_seconds(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "wait_increment_seconds", value)
 
 
 class GetRealmSecurityDefenseHeaderArgsDict(TypedDict):
-    content_security_policy: _builtins.str
-    content_security_policy_report_only: _builtins.str
-    referrer_policy: _builtins.str
-    strict_transport_security: _builtins.str
-    x_content_type_options: _builtins.str
-    x_frame_options: _builtins.str
-    x_robots_tag: _builtins.str
-    x_xss_protection: _builtins.str
+    content_security_policy: pulumi.Input[_builtins.str]
+    content_security_policy_report_only: pulumi.Input[_builtins.str]
+    referrer_policy: pulumi.Input[_builtins.str]
+    strict_transport_security: pulumi.Input[_builtins.str]
+    x_content_type_options: pulumi.Input[_builtins.str]
+    x_frame_options: pulumi.Input[_builtins.str]
+    x_robots_tag: pulumi.Input[_builtins.str]
+    x_xss_protection: pulumi.Input[_builtins.str]
 
 @pulumi.input_type
 class GetRealmSecurityDefenseHeaderArgs:
     def __init__(__self__, *,
-                 content_security_policy: _builtins.str,
-                 content_security_policy_report_only: _builtins.str,
-                 referrer_policy: _builtins.str,
-                 strict_transport_security: _builtins.str,
-                 x_content_type_options: _builtins.str,
-                 x_frame_options: _builtins.str,
-                 x_robots_tag: _builtins.str,
-                 x_xss_protection: _builtins.str):
+                 content_security_policy: pulumi.Input[_builtins.str],
+                 content_security_policy_report_only: pulumi.Input[_builtins.str],
+                 referrer_policy: pulumi.Input[_builtins.str],
+                 strict_transport_security: pulumi.Input[_builtins.str],
+                 x_content_type_options: pulumi.Input[_builtins.str],
+                 x_frame_options: pulumi.Input[_builtins.str],
+                 x_robots_tag: pulumi.Input[_builtins.str],
+                 x_xss_protection: pulumi.Input[_builtins.str]):
         pulumi.set(__self__, "content_security_policy", content_security_policy)
         pulumi.set(__self__, "content_security_policy_report_only", content_security_policy_report_only)
         pulumi.set(__self__, "referrer_policy", referrer_policy)
@@ -3348,106 +3348,106 @@ class GetRealmSecurityDefenseHeaderArgs:
 
     @_builtins.property
     @pulumi.getter(name="contentSecurityPolicy")
-    def content_security_policy(self) -> _builtins.str:
+    def content_security_policy(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "content_security_policy")
 
     @content_security_policy.setter
-    def content_security_policy(self, value: _builtins.str):
+    def content_security_policy(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "content_security_policy", value)
 
     @_builtins.property
     @pulumi.getter(name="contentSecurityPolicyReportOnly")
-    def content_security_policy_report_only(self) -> _builtins.str:
+    def content_security_policy_report_only(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "content_security_policy_report_only")
 
     @content_security_policy_report_only.setter
-    def content_security_policy_report_only(self, value: _builtins.str):
+    def content_security_policy_report_only(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "content_security_policy_report_only", value)
 
     @_builtins.property
     @pulumi.getter(name="referrerPolicy")
-    def referrer_policy(self) -> _builtins.str:
+    def referrer_policy(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "referrer_policy")
 
     @referrer_policy.setter
-    def referrer_policy(self, value: _builtins.str):
+    def referrer_policy(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "referrer_policy", value)
 
     @_builtins.property
     @pulumi.getter(name="strictTransportSecurity")
-    def strict_transport_security(self) -> _builtins.str:
+    def strict_transport_security(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "strict_transport_security")
 
     @strict_transport_security.setter
-    def strict_transport_security(self, value: _builtins.str):
+    def strict_transport_security(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "strict_transport_security", value)
 
     @_builtins.property
     @pulumi.getter(name="xContentTypeOptions")
-    def x_content_type_options(self) -> _builtins.str:
+    def x_content_type_options(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "x_content_type_options")
 
     @x_content_type_options.setter
-    def x_content_type_options(self, value: _builtins.str):
+    def x_content_type_options(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "x_content_type_options", value)
 
     @_builtins.property
     @pulumi.getter(name="xFrameOptions")
-    def x_frame_options(self) -> _builtins.str:
+    def x_frame_options(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "x_frame_options")
 
     @x_frame_options.setter
-    def x_frame_options(self, value: _builtins.str):
+    def x_frame_options(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "x_frame_options", value)
 
     @_builtins.property
     @pulumi.getter(name="xRobotsTag")
-    def x_robots_tag(self) -> _builtins.str:
+    def x_robots_tag(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "x_robots_tag")
 
     @x_robots_tag.setter
-    def x_robots_tag(self, value: _builtins.str):
+    def x_robots_tag(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "x_robots_tag", value)
 
     @_builtins.property
     @pulumi.getter(name="xXssProtection")
-    def x_xss_protection(self) -> _builtins.str:
+    def x_xss_protection(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "x_xss_protection")
 
     @x_xss_protection.setter
-    def x_xss_protection(self, value: _builtins.str):
+    def x_xss_protection(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "x_xss_protection", value)
 
 
 class GetRealmSmtpServerArgsDict(TypedDict):
-    allow_utf8: _builtins.bool
-    auths: Sequence['GetRealmSmtpServerAuthArgsDict']
-    envelope_from: _builtins.str
-    from_: _builtins.str
-    from_display_name: _builtins.str
-    host: _builtins.str
-    port: _builtins.str
-    reply_to: _builtins.str
-    reply_to_display_name: _builtins.str
-    ssl: _builtins.bool
-    starttls: _builtins.bool
-    token_auths: Sequence['GetRealmSmtpServerTokenAuthArgsDict']
+    allow_utf8: pulumi.Input[_builtins.bool]
+    auths: pulumi.Input[Sequence[pulumi.Input['GetRealmSmtpServerAuthArgsDict']]]
+    envelope_from: pulumi.Input[_builtins.str]
+    from_: pulumi.Input[_builtins.str]
+    from_display_name: pulumi.Input[_builtins.str]
+    host: pulumi.Input[_builtins.str]
+    port: pulumi.Input[_builtins.str]
+    reply_to: pulumi.Input[_builtins.str]
+    reply_to_display_name: pulumi.Input[_builtins.str]
+    ssl: pulumi.Input[_builtins.bool]
+    starttls: pulumi.Input[_builtins.bool]
+    token_auths: pulumi.Input[Sequence[pulumi.Input['GetRealmSmtpServerTokenAuthArgsDict']]]
 
 @pulumi.input_type
 class GetRealmSmtpServerArgs:
     def __init__(__self__, *,
-                 allow_utf8: _builtins.bool,
-                 auths: Sequence['GetRealmSmtpServerAuthArgs'],
-                 envelope_from: _builtins.str,
-                 from_: _builtins.str,
-                 from_display_name: _builtins.str,
-                 host: _builtins.str,
-                 port: _builtins.str,
-                 reply_to: _builtins.str,
-                 reply_to_display_name: _builtins.str,
-                 ssl: _builtins.bool,
-                 starttls: _builtins.bool,
-                 token_auths: Sequence['GetRealmSmtpServerTokenAuthArgs']):
+                 allow_utf8: pulumi.Input[_builtins.bool],
+                 auths: pulumi.Input[Sequence[pulumi.Input['GetRealmSmtpServerAuthArgs']]],
+                 envelope_from: pulumi.Input[_builtins.str],
+                 from_: pulumi.Input[_builtins.str],
+                 from_display_name: pulumi.Input[_builtins.str],
+                 host: pulumi.Input[_builtins.str],
+                 port: pulumi.Input[_builtins.str],
+                 reply_to: pulumi.Input[_builtins.str],
+                 reply_to_display_name: pulumi.Input[_builtins.str],
+                 ssl: pulumi.Input[_builtins.bool],
+                 starttls: pulumi.Input[_builtins.bool],
+                 token_auths: pulumi.Input[Sequence[pulumi.Input['GetRealmSmtpServerTokenAuthArgs']]]):
         pulumi.set(__self__, "allow_utf8", allow_utf8)
         pulumi.set(__self__, "auths", auths)
         pulumi.set(__self__, "envelope_from", envelope_from)
@@ -3463,159 +3463,159 @@ class GetRealmSmtpServerArgs:
 
     @_builtins.property
     @pulumi.getter(name="allowUtf8")
-    def allow_utf8(self) -> _builtins.bool:
+    def allow_utf8(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "allow_utf8")
 
     @allow_utf8.setter
-    def allow_utf8(self, value: _builtins.bool):
+    def allow_utf8(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "allow_utf8", value)
 
     @_builtins.property
     @pulumi.getter
-    def auths(self) -> Sequence['GetRealmSmtpServerAuthArgs']:
+    def auths(self) -> pulumi.Input[Sequence[pulumi.Input['GetRealmSmtpServerAuthArgs']]]:
         return pulumi.get(self, "auths")
 
     @auths.setter
-    def auths(self, value: Sequence['GetRealmSmtpServerAuthArgs']):
+    def auths(self, value: pulumi.Input[Sequence[pulumi.Input['GetRealmSmtpServerAuthArgs']]]):
         pulumi.set(self, "auths", value)
 
     @_builtins.property
     @pulumi.getter(name="envelopeFrom")
-    def envelope_from(self) -> _builtins.str:
+    def envelope_from(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "envelope_from")
 
     @envelope_from.setter
-    def envelope_from(self, value: _builtins.str):
+    def envelope_from(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "envelope_from", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> _builtins.str:
+    def from_(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: _builtins.str):
+    def from_(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "from_", value)
 
     @_builtins.property
     @pulumi.getter(name="fromDisplayName")
-    def from_display_name(self) -> _builtins.str:
+    def from_display_name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "from_display_name")
 
     @from_display_name.setter
-    def from_display_name(self, value: _builtins.str):
+    def from_display_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "from_display_name", value)
 
     @_builtins.property
     @pulumi.getter
-    def host(self) -> _builtins.str:
+    def host(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "host")
 
     @host.setter
-    def host(self, value: _builtins.str):
+    def host(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "host", value)
 
     @_builtins.property
     @pulumi.getter
-    def port(self) -> _builtins.str:
+    def port(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "port")
 
     @port.setter
-    def port(self, value: _builtins.str):
+    def port(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "port", value)
 
     @_builtins.property
     @pulumi.getter(name="replyTo")
-    def reply_to(self) -> _builtins.str:
+    def reply_to(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "reply_to")
 
     @reply_to.setter
-    def reply_to(self, value: _builtins.str):
+    def reply_to(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "reply_to", value)
 
     @_builtins.property
     @pulumi.getter(name="replyToDisplayName")
-    def reply_to_display_name(self) -> _builtins.str:
+    def reply_to_display_name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "reply_to_display_name")
 
     @reply_to_display_name.setter
-    def reply_to_display_name(self, value: _builtins.str):
+    def reply_to_display_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "reply_to_display_name", value)
 
     @_builtins.property
     @pulumi.getter
-    def ssl(self) -> _builtins.bool:
+    def ssl(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "ssl")
 
     @ssl.setter
-    def ssl(self, value: _builtins.bool):
+    def ssl(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "ssl", value)
 
     @_builtins.property
     @pulumi.getter
-    def starttls(self) -> _builtins.bool:
+    def starttls(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "starttls")
 
     @starttls.setter
-    def starttls(self, value: _builtins.bool):
+    def starttls(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "starttls", value)
 
     @_builtins.property
     @pulumi.getter(name="tokenAuths")
-    def token_auths(self) -> Sequence['GetRealmSmtpServerTokenAuthArgs']:
+    def token_auths(self) -> pulumi.Input[Sequence[pulumi.Input['GetRealmSmtpServerTokenAuthArgs']]]:
         return pulumi.get(self, "token_auths")
 
     @token_auths.setter
-    def token_auths(self, value: Sequence['GetRealmSmtpServerTokenAuthArgs']):
+    def token_auths(self, value: pulumi.Input[Sequence[pulumi.Input['GetRealmSmtpServerTokenAuthArgs']]]):
         pulumi.set(self, "token_auths", value)
 
 
 class GetRealmSmtpServerAuthArgsDict(TypedDict):
-    password: _builtins.str
-    username: _builtins.str
+    password: pulumi.Input[_builtins.str]
+    username: pulumi.Input[_builtins.str]
 
 @pulumi.input_type
 class GetRealmSmtpServerAuthArgs:
     def __init__(__self__, *,
-                 password: _builtins.str,
-                 username: _builtins.str):
+                 password: pulumi.Input[_builtins.str],
+                 username: pulumi.Input[_builtins.str]):
         pulumi.set(__self__, "password", password)
         pulumi.set(__self__, "username", username)
 
     @_builtins.property
     @pulumi.getter
-    def password(self) -> _builtins.str:
+    def password(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "password")
 
     @password.setter
-    def password(self, value: _builtins.str):
+    def password(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "password", value)
 
     @_builtins.property
     @pulumi.getter
-    def username(self) -> _builtins.str:
+    def username(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "username")
 
     @username.setter
-    def username(self, value: _builtins.str):
+    def username(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "username", value)
 
 
 class GetRealmSmtpServerTokenAuthArgsDict(TypedDict):
-    client_id: _builtins.str
-    client_secret: _builtins.str
-    scope: _builtins.str
-    url: _builtins.str
-    username: _builtins.str
+    client_id: pulumi.Input[_builtins.str]
+    client_secret: pulumi.Input[_builtins.str]
+    scope: pulumi.Input[_builtins.str]
+    url: pulumi.Input[_builtins.str]
+    username: pulumi.Input[_builtins.str]
 
 @pulumi.input_type
 class GetRealmSmtpServerTokenAuthArgs:
     def __init__(__self__, *,
-                 client_id: _builtins.str,
-                 client_secret: _builtins.str,
-                 scope: _builtins.str,
-                 url: _builtins.str,
-                 username: _builtins.str):
+                 client_id: pulumi.Input[_builtins.str],
+                 client_secret: pulumi.Input[_builtins.str],
+                 scope: pulumi.Input[_builtins.str],
+                 url: pulumi.Input[_builtins.str],
+                 username: pulumi.Input[_builtins.str]):
         pulumi.set(__self__, "client_id", client_id)
         pulumi.set(__self__, "client_secret", client_secret)
         pulumi.set(__self__, "scope", scope)
@@ -3624,83 +3624,83 @@ class GetRealmSmtpServerTokenAuthArgs:
 
     @_builtins.property
     @pulumi.getter(name="clientId")
-    def client_id(self) -> _builtins.str:
+    def client_id(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "client_id")
 
     @client_id.setter
-    def client_id(self, value: _builtins.str):
+    def client_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "client_id", value)
 
     @_builtins.property
     @pulumi.getter(name="clientSecret")
-    def client_secret(self) -> _builtins.str:
+    def client_secret(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "client_secret")
 
     @client_secret.setter
-    def client_secret(self, value: _builtins.str):
+    def client_secret(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "client_secret", value)
 
     @_builtins.property
     @pulumi.getter
-    def scope(self) -> _builtins.str:
+    def scope(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "scope")
 
     @scope.setter
-    def scope(self, value: _builtins.str):
+    def scope(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "scope", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> _builtins.str:
+    def url(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: _builtins.str):
+    def url(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def username(self) -> _builtins.str:
+    def username(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "username")
 
     @username.setter
-    def username(self, value: _builtins.str):
+    def username(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "username", value)
 
 
 class GetRealmWebAuthnPasswordlessPolicyArgsDict(TypedDict):
-    acceptable_aaguids: Sequence[_builtins.str]
-    attestation_conveyance_preference: _builtins.str
+    acceptable_aaguids: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    attestation_conveyance_preference: pulumi.Input[_builtins.str]
     """
     Either none, indirect or direct
     """
-    authenticator_attachment: _builtins.str
+    authenticator_attachment: pulumi.Input[_builtins.str]
     """
     Either platform or cross-platform
     """
-    avoid_same_authenticator_register: _builtins.bool
-    create_timeout: _builtins.int
-    discoverable_credential: _builtins.str
+    avoid_same_authenticator_register: pulumi.Input[_builtins.bool]
+    create_timeout: pulumi.Input[_builtins.int]
+    discoverable_credential: pulumi.Input[_builtins.str]
     """
     Either required, preferred or discouraged. Replaces and takes precedence over the deprecated require_resident_key attribute. Requires Keycloak 26.7 or higher.
     """
-    extra_origins: Sequence[_builtins.str]
-    passwordless_passkeys_enabled: _builtins.bool
-    relying_party_entity_name: _builtins.str
-    relying_party_id: _builtins.str
-    require_resident_key: _builtins.str
+    extra_origins: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    passwordless_passkeys_enabled: pulumi.Input[_builtins.bool]
+    relying_party_entity_name: pulumi.Input[_builtins.str]
+    relying_party_id: pulumi.Input[_builtins.str]
+    require_resident_key: pulumi.Input[_builtins.str]
     """
     Either Yes or No
     """
-    signature_algorithms: Sequence[_builtins.str]
+    signature_algorithms: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Keycloak lists ES256, ES384, ES512, RS256, ES384, ES512 at the time of writing
     """
-    signature_algorithms_ordereds: Sequence[_builtins.str]
+    signature_algorithms_ordereds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Signature algorithms in preference order.
     """
-    user_verification_requirement: _builtins.str
+    user_verification_requirement: pulumi.Input[_builtins.str]
     """
     Either required, preferred or discouraged
     """
@@ -3708,28 +3708,28 @@ class GetRealmWebAuthnPasswordlessPolicyArgsDict(TypedDict):
 @pulumi.input_type
 class GetRealmWebAuthnPasswordlessPolicyArgs:
     def __init__(__self__, *,
-                 acceptable_aaguids: Sequence[_builtins.str],
-                 attestation_conveyance_preference: _builtins.str,
-                 authenticator_attachment: _builtins.str,
-                 avoid_same_authenticator_register: _builtins.bool,
-                 create_timeout: _builtins.int,
-                 discoverable_credential: _builtins.str,
-                 extra_origins: Sequence[_builtins.str],
-                 passwordless_passkeys_enabled: _builtins.bool,
-                 relying_party_entity_name: _builtins.str,
-                 relying_party_id: _builtins.str,
-                 require_resident_key: _builtins.str,
-                 signature_algorithms: Sequence[_builtins.str],
-                 signature_algorithms_ordereds: Sequence[_builtins.str],
-                 user_verification_requirement: _builtins.str):
+                 acceptable_aaguids: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 attestation_conveyance_preference: pulumi.Input[_builtins.str],
+                 authenticator_attachment: pulumi.Input[_builtins.str],
+                 avoid_same_authenticator_register: pulumi.Input[_builtins.bool],
+                 create_timeout: pulumi.Input[_builtins.int],
+                 discoverable_credential: pulumi.Input[_builtins.str],
+                 extra_origins: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 passwordless_passkeys_enabled: pulumi.Input[_builtins.bool],
+                 relying_party_entity_name: pulumi.Input[_builtins.str],
+                 relying_party_id: pulumi.Input[_builtins.str],
+                 require_resident_key: pulumi.Input[_builtins.str],
+                 signature_algorithms: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 signature_algorithms_ordereds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 user_verification_requirement: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str attestation_conveyance_preference: Either none, indirect or direct
-        :param _builtins.str authenticator_attachment: Either platform or cross-platform
-        :param _builtins.str discoverable_credential: Either required, preferred or discouraged. Replaces and takes precedence over the deprecated require_resident_key attribute. Requires Keycloak 26.7 or higher.
-        :param _builtins.str require_resident_key: Either Yes or No
-        :param Sequence[_builtins.str] signature_algorithms: Keycloak lists ES256, ES384, ES512, RS256, ES384, ES512 at the time of writing
-        :param Sequence[_builtins.str] signature_algorithms_ordereds: Signature algorithms in preference order.
-        :param _builtins.str user_verification_requirement: Either required, preferred or discouraged
+        :param pulumi.Input[_builtins.str] attestation_conveyance_preference: Either none, indirect or direct
+        :param pulumi.Input[_builtins.str] authenticator_attachment: Either platform or cross-platform
+        :param pulumi.Input[_builtins.str] discoverable_credential: Either required, preferred or discouraged. Replaces and takes precedence over the deprecated require_resident_key attribute. Requires Keycloak 26.7 or higher.
+        :param pulumi.Input[_builtins.str] require_resident_key: Either Yes or No
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] signature_algorithms: Keycloak lists ES256, ES384, ES512, RS256, ES384, ES512 at the time of writing
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] signature_algorithms_ordereds: Signature algorithms in preference order.
+        :param pulumi.Input[_builtins.str] user_verification_requirement: Either required, preferred or discouraged
         """
         pulumi.set(__self__, "acceptable_aaguids", acceptable_aaguids)
         pulumi.set(__self__, "attestation_conveyance_preference", attestation_conveyance_preference)
@@ -3751,186 +3751,186 @@ class GetRealmWebAuthnPasswordlessPolicyArgs:
 
     @_builtins.property
     @pulumi.getter(name="acceptableAaguids")
-    def acceptable_aaguids(self) -> Sequence[_builtins.str]:
+    def acceptable_aaguids(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "acceptable_aaguids")
 
     @acceptable_aaguids.setter
-    def acceptable_aaguids(self, value: Sequence[_builtins.str]):
+    def acceptable_aaguids(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "acceptable_aaguids", value)
 
     @_builtins.property
     @pulumi.getter(name="attestationConveyancePreference")
-    def attestation_conveyance_preference(self) -> _builtins.str:
+    def attestation_conveyance_preference(self) -> pulumi.Input[_builtins.str]:
         """
         Either none, indirect or direct
         """
         return pulumi.get(self, "attestation_conveyance_preference")
 
     @attestation_conveyance_preference.setter
-    def attestation_conveyance_preference(self, value: _builtins.str):
+    def attestation_conveyance_preference(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "attestation_conveyance_preference", value)
 
     @_builtins.property
     @pulumi.getter(name="authenticatorAttachment")
-    def authenticator_attachment(self) -> _builtins.str:
+    def authenticator_attachment(self) -> pulumi.Input[_builtins.str]:
         """
         Either platform or cross-platform
         """
         return pulumi.get(self, "authenticator_attachment")
 
     @authenticator_attachment.setter
-    def authenticator_attachment(self, value: _builtins.str):
+    def authenticator_attachment(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "authenticator_attachment", value)
 
     @_builtins.property
     @pulumi.getter(name="avoidSameAuthenticatorRegister")
-    def avoid_same_authenticator_register(self) -> _builtins.bool:
+    def avoid_same_authenticator_register(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "avoid_same_authenticator_register")
 
     @avoid_same_authenticator_register.setter
-    def avoid_same_authenticator_register(self, value: _builtins.bool):
+    def avoid_same_authenticator_register(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "avoid_same_authenticator_register", value)
 
     @_builtins.property
     @pulumi.getter(name="createTimeout")
-    def create_timeout(self) -> _builtins.int:
+    def create_timeout(self) -> pulumi.Input[_builtins.int]:
         return pulumi.get(self, "create_timeout")
 
     @create_timeout.setter
-    def create_timeout(self, value: _builtins.int):
+    def create_timeout(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "create_timeout", value)
 
     @_builtins.property
     @pulumi.getter(name="discoverableCredential")
-    def discoverable_credential(self) -> _builtins.str:
+    def discoverable_credential(self) -> pulumi.Input[_builtins.str]:
         """
         Either required, preferred or discouraged. Replaces and takes precedence over the deprecated require_resident_key attribute. Requires Keycloak 26.7 or higher.
         """
         return pulumi.get(self, "discoverable_credential")
 
     @discoverable_credential.setter
-    def discoverable_credential(self, value: _builtins.str):
+    def discoverable_credential(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "discoverable_credential", value)
 
     @_builtins.property
     @pulumi.getter(name="extraOrigins")
-    def extra_origins(self) -> Sequence[_builtins.str]:
+    def extra_origins(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "extra_origins")
 
     @extra_origins.setter
-    def extra_origins(self, value: Sequence[_builtins.str]):
+    def extra_origins(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "extra_origins", value)
 
     @_builtins.property
     @pulumi.getter(name="passwordlessPasskeysEnabled")
-    def passwordless_passkeys_enabled(self) -> _builtins.bool:
+    def passwordless_passkeys_enabled(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "passwordless_passkeys_enabled")
 
     @passwordless_passkeys_enabled.setter
-    def passwordless_passkeys_enabled(self, value: _builtins.bool):
+    def passwordless_passkeys_enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "passwordless_passkeys_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="relyingPartyEntityName")
-    def relying_party_entity_name(self) -> _builtins.str:
+    def relying_party_entity_name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "relying_party_entity_name")
 
     @relying_party_entity_name.setter
-    def relying_party_entity_name(self, value: _builtins.str):
+    def relying_party_entity_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "relying_party_entity_name", value)
 
     @_builtins.property
     @pulumi.getter(name="relyingPartyId")
-    def relying_party_id(self) -> _builtins.str:
+    def relying_party_id(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "relying_party_id")
 
     @relying_party_id.setter
-    def relying_party_id(self, value: _builtins.str):
+    def relying_party_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "relying_party_id", value)
 
     @_builtins.property
     @pulumi.getter(name="requireResidentKey")
     @_utilities.deprecated("""Deprecated by Keycloak in favor of discoverable_credential. This attribute is only used when discoverable_credential is left as \"not specified\" and is planned to be removed in a future Keycloak version.""")
-    def require_resident_key(self) -> _builtins.str:
+    def require_resident_key(self) -> pulumi.Input[_builtins.str]:
         """
         Either Yes or No
         """
         return pulumi.get(self, "require_resident_key")
 
     @require_resident_key.setter
-    def require_resident_key(self, value: _builtins.str):
+    def require_resident_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "require_resident_key", value)
 
     @_builtins.property
     @pulumi.getter(name="signatureAlgorithms")
-    def signature_algorithms(self) -> Sequence[_builtins.str]:
+    def signature_algorithms(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Keycloak lists ES256, ES384, ES512, RS256, ES384, ES512 at the time of writing
         """
         return pulumi.get(self, "signature_algorithms")
 
     @signature_algorithms.setter
-    def signature_algorithms(self, value: Sequence[_builtins.str]):
+    def signature_algorithms(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "signature_algorithms", value)
 
     @_builtins.property
     @pulumi.getter(name="signatureAlgorithmsOrdereds")
-    def signature_algorithms_ordereds(self) -> Sequence[_builtins.str]:
+    def signature_algorithms_ordereds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Signature algorithms in preference order.
         """
         return pulumi.get(self, "signature_algorithms_ordereds")
 
     @signature_algorithms_ordereds.setter
-    def signature_algorithms_ordereds(self, value: Sequence[_builtins.str]):
+    def signature_algorithms_ordereds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "signature_algorithms_ordereds", value)
 
     @_builtins.property
     @pulumi.getter(name="userVerificationRequirement")
-    def user_verification_requirement(self) -> _builtins.str:
+    def user_verification_requirement(self) -> pulumi.Input[_builtins.str]:
         """
         Either required, preferred or discouraged
         """
         return pulumi.get(self, "user_verification_requirement")
 
     @user_verification_requirement.setter
-    def user_verification_requirement(self, value: _builtins.str):
+    def user_verification_requirement(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "user_verification_requirement", value)
 
 
 class GetRealmWebAuthnPolicyArgsDict(TypedDict):
-    acceptable_aaguids: Sequence[_builtins.str]
-    attestation_conveyance_preference: _builtins.str
+    acceptable_aaguids: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    attestation_conveyance_preference: pulumi.Input[_builtins.str]
     """
     Either none, indirect or direct
     """
-    authenticator_attachment: _builtins.str
+    authenticator_attachment: pulumi.Input[_builtins.str]
     """
     Either platform or cross-platform
     """
-    avoid_same_authenticator_register: _builtins.bool
-    create_timeout: _builtins.int
-    discoverable_credential: _builtins.str
+    avoid_same_authenticator_register: pulumi.Input[_builtins.bool]
+    create_timeout: pulumi.Input[_builtins.int]
+    discoverable_credential: pulumi.Input[_builtins.str]
     """
     Either required, preferred or discouraged. Replaces and takes precedence over the deprecated require_resident_key attribute. Requires Keycloak 26.7 or higher.
     """
-    extra_origins: Sequence[_builtins.str]
-    passwordless_passkeys_enabled: _builtins.bool
-    relying_party_entity_name: _builtins.str
-    relying_party_id: _builtins.str
-    require_resident_key: _builtins.str
+    extra_origins: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    passwordless_passkeys_enabled: pulumi.Input[_builtins.bool]
+    relying_party_entity_name: pulumi.Input[_builtins.str]
+    relying_party_id: pulumi.Input[_builtins.str]
+    require_resident_key: pulumi.Input[_builtins.str]
     """
     Either Yes or No
     """
-    signature_algorithms: Sequence[_builtins.str]
+    signature_algorithms: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Keycloak lists ES256, ES384, ES512, RS256, ES384, ES512 at the time of writing
     """
-    signature_algorithms_ordereds: Sequence[_builtins.str]
+    signature_algorithms_ordereds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Signature algorithms in preference order.
     """
-    user_verification_requirement: _builtins.str
+    user_verification_requirement: pulumi.Input[_builtins.str]
     """
     Either required, preferred or discouraged
     """
@@ -3938,28 +3938,28 @@ class GetRealmWebAuthnPolicyArgsDict(TypedDict):
 @pulumi.input_type
 class GetRealmWebAuthnPolicyArgs:
     def __init__(__self__, *,
-                 acceptable_aaguids: Sequence[_builtins.str],
-                 attestation_conveyance_preference: _builtins.str,
-                 authenticator_attachment: _builtins.str,
-                 avoid_same_authenticator_register: _builtins.bool,
-                 create_timeout: _builtins.int,
-                 discoverable_credential: _builtins.str,
-                 extra_origins: Sequence[_builtins.str],
-                 passwordless_passkeys_enabled: _builtins.bool,
-                 relying_party_entity_name: _builtins.str,
-                 relying_party_id: _builtins.str,
-                 require_resident_key: _builtins.str,
-                 signature_algorithms: Sequence[_builtins.str],
-                 signature_algorithms_ordereds: Sequence[_builtins.str],
-                 user_verification_requirement: _builtins.str):
+                 acceptable_aaguids: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 attestation_conveyance_preference: pulumi.Input[_builtins.str],
+                 authenticator_attachment: pulumi.Input[_builtins.str],
+                 avoid_same_authenticator_register: pulumi.Input[_builtins.bool],
+                 create_timeout: pulumi.Input[_builtins.int],
+                 discoverable_credential: pulumi.Input[_builtins.str],
+                 extra_origins: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 passwordless_passkeys_enabled: pulumi.Input[_builtins.bool],
+                 relying_party_entity_name: pulumi.Input[_builtins.str],
+                 relying_party_id: pulumi.Input[_builtins.str],
+                 require_resident_key: pulumi.Input[_builtins.str],
+                 signature_algorithms: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 signature_algorithms_ordereds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 user_verification_requirement: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str attestation_conveyance_preference: Either none, indirect or direct
-        :param _builtins.str authenticator_attachment: Either platform or cross-platform
-        :param _builtins.str discoverable_credential: Either required, preferred or discouraged. Replaces and takes precedence over the deprecated require_resident_key attribute. Requires Keycloak 26.7 or higher.
-        :param _builtins.str require_resident_key: Either Yes or No
-        :param Sequence[_builtins.str] signature_algorithms: Keycloak lists ES256, ES384, ES512, RS256, ES384, ES512 at the time of writing
-        :param Sequence[_builtins.str] signature_algorithms_ordereds: Signature algorithms in preference order.
-        :param _builtins.str user_verification_requirement: Either required, preferred or discouraged
+        :param pulumi.Input[_builtins.str] attestation_conveyance_preference: Either none, indirect or direct
+        :param pulumi.Input[_builtins.str] authenticator_attachment: Either platform or cross-platform
+        :param pulumi.Input[_builtins.str] discoverable_credential: Either required, preferred or discouraged. Replaces and takes precedence over the deprecated require_resident_key attribute. Requires Keycloak 26.7 or higher.
+        :param pulumi.Input[_builtins.str] require_resident_key: Either Yes or No
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] signature_algorithms: Keycloak lists ES256, ES384, ES512, RS256, ES384, ES512 at the time of writing
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] signature_algorithms_ordereds: Signature algorithms in preference order.
+        :param pulumi.Input[_builtins.str] user_verification_requirement: Either required, preferred or discouraged
         """
         pulumi.set(__self__, "acceptable_aaguids", acceptable_aaguids)
         pulumi.set(__self__, "attestation_conveyance_preference", attestation_conveyance_preference)
@@ -3981,150 +3981,150 @@ class GetRealmWebAuthnPolicyArgs:
 
     @_builtins.property
     @pulumi.getter(name="acceptableAaguids")
-    def acceptable_aaguids(self) -> Sequence[_builtins.str]:
+    def acceptable_aaguids(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "acceptable_aaguids")
 
     @acceptable_aaguids.setter
-    def acceptable_aaguids(self, value: Sequence[_builtins.str]):
+    def acceptable_aaguids(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "acceptable_aaguids", value)
 
     @_builtins.property
     @pulumi.getter(name="attestationConveyancePreference")
-    def attestation_conveyance_preference(self) -> _builtins.str:
+    def attestation_conveyance_preference(self) -> pulumi.Input[_builtins.str]:
         """
         Either none, indirect or direct
         """
         return pulumi.get(self, "attestation_conveyance_preference")
 
     @attestation_conveyance_preference.setter
-    def attestation_conveyance_preference(self, value: _builtins.str):
+    def attestation_conveyance_preference(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "attestation_conveyance_preference", value)
 
     @_builtins.property
     @pulumi.getter(name="authenticatorAttachment")
-    def authenticator_attachment(self) -> _builtins.str:
+    def authenticator_attachment(self) -> pulumi.Input[_builtins.str]:
         """
         Either platform or cross-platform
         """
         return pulumi.get(self, "authenticator_attachment")
 
     @authenticator_attachment.setter
-    def authenticator_attachment(self, value: _builtins.str):
+    def authenticator_attachment(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "authenticator_attachment", value)
 
     @_builtins.property
     @pulumi.getter(name="avoidSameAuthenticatorRegister")
-    def avoid_same_authenticator_register(self) -> _builtins.bool:
+    def avoid_same_authenticator_register(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "avoid_same_authenticator_register")
 
     @avoid_same_authenticator_register.setter
-    def avoid_same_authenticator_register(self, value: _builtins.bool):
+    def avoid_same_authenticator_register(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "avoid_same_authenticator_register", value)
 
     @_builtins.property
     @pulumi.getter(name="createTimeout")
-    def create_timeout(self) -> _builtins.int:
+    def create_timeout(self) -> pulumi.Input[_builtins.int]:
         return pulumi.get(self, "create_timeout")
 
     @create_timeout.setter
-    def create_timeout(self, value: _builtins.int):
+    def create_timeout(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "create_timeout", value)
 
     @_builtins.property
     @pulumi.getter(name="discoverableCredential")
-    def discoverable_credential(self) -> _builtins.str:
+    def discoverable_credential(self) -> pulumi.Input[_builtins.str]:
         """
         Either required, preferred or discouraged. Replaces and takes precedence over the deprecated require_resident_key attribute. Requires Keycloak 26.7 or higher.
         """
         return pulumi.get(self, "discoverable_credential")
 
     @discoverable_credential.setter
-    def discoverable_credential(self, value: _builtins.str):
+    def discoverable_credential(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "discoverable_credential", value)
 
     @_builtins.property
     @pulumi.getter(name="extraOrigins")
-    def extra_origins(self) -> Sequence[_builtins.str]:
+    def extra_origins(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "extra_origins")
 
     @extra_origins.setter
-    def extra_origins(self, value: Sequence[_builtins.str]):
+    def extra_origins(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "extra_origins", value)
 
     @_builtins.property
     @pulumi.getter(name="passwordlessPasskeysEnabled")
-    def passwordless_passkeys_enabled(self) -> _builtins.bool:
+    def passwordless_passkeys_enabled(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "passwordless_passkeys_enabled")
 
     @passwordless_passkeys_enabled.setter
-    def passwordless_passkeys_enabled(self, value: _builtins.bool):
+    def passwordless_passkeys_enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "passwordless_passkeys_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="relyingPartyEntityName")
-    def relying_party_entity_name(self) -> _builtins.str:
+    def relying_party_entity_name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "relying_party_entity_name")
 
     @relying_party_entity_name.setter
-    def relying_party_entity_name(self, value: _builtins.str):
+    def relying_party_entity_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "relying_party_entity_name", value)
 
     @_builtins.property
     @pulumi.getter(name="relyingPartyId")
-    def relying_party_id(self) -> _builtins.str:
+    def relying_party_id(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "relying_party_id")
 
     @relying_party_id.setter
-    def relying_party_id(self, value: _builtins.str):
+    def relying_party_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "relying_party_id", value)
 
     @_builtins.property
     @pulumi.getter(name="requireResidentKey")
     @_utilities.deprecated("""Deprecated by Keycloak in favor of discoverable_credential. This attribute is only used when discoverable_credential is left as \"not specified\" and is planned to be removed in a future Keycloak version.""")
-    def require_resident_key(self) -> _builtins.str:
+    def require_resident_key(self) -> pulumi.Input[_builtins.str]:
         """
         Either Yes or No
         """
         return pulumi.get(self, "require_resident_key")
 
     @require_resident_key.setter
-    def require_resident_key(self, value: _builtins.str):
+    def require_resident_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "require_resident_key", value)
 
     @_builtins.property
     @pulumi.getter(name="signatureAlgorithms")
-    def signature_algorithms(self) -> Sequence[_builtins.str]:
+    def signature_algorithms(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Keycloak lists ES256, ES384, ES512, RS256, ES384, ES512 at the time of writing
         """
         return pulumi.get(self, "signature_algorithms")
 
     @signature_algorithms.setter
-    def signature_algorithms(self, value: Sequence[_builtins.str]):
+    def signature_algorithms(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "signature_algorithms", value)
 
     @_builtins.property
     @pulumi.getter(name="signatureAlgorithmsOrdereds")
-    def signature_algorithms_ordereds(self) -> Sequence[_builtins.str]:
+    def signature_algorithms_ordereds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Signature algorithms in preference order.
         """
         return pulumi.get(self, "signature_algorithms_ordereds")
 
     @signature_algorithms_ordereds.setter
-    def signature_algorithms_ordereds(self, value: Sequence[_builtins.str]):
+    def signature_algorithms_ordereds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "signature_algorithms_ordereds", value)
 
     @_builtins.property
     @pulumi.getter(name="userVerificationRequirement")
-    def user_verification_requirement(self) -> _builtins.str:
+    def user_verification_requirement(self) -> pulumi.Input[_builtins.str]:
         """
         Either required, preferred or discouraged
         """
         return pulumi.get(self, "user_verification_requirement")
 
     @user_verification_requirement.setter
-    def user_verification_requirement(self, value: _builtins.str):
+    def user_verification_requirement(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "user_verification_requirement", value)
 
 

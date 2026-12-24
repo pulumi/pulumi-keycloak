@@ -245,8 +245,8 @@ def get_client_authorization_policy(name: Optional[_builtins.str] = None,
         scopes=pulumi.get(__ret__, 'scopes'),
         type=pulumi.get(__ret__, 'type'))
 def get_client_authorization_policy_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                           realm_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           realm_internal_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                           realm_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                           realm_internal_id: pulumi.Input[Optional[_builtins.str]] = None,
                                            resource_server_id: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClientAuthorizationPolicyResult]:
     """

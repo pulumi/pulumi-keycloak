@@ -158,10 +158,10 @@ def get_realm_client_registration_policy(name: Optional[_builtins.str] = None,
         realm_internal_id=pulumi.get(__ret__, 'realm_internal_id'),
         sub_type=pulumi.get(__ret__, 'sub_type'))
 def get_realm_client_registration_policy_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                                provider_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                realm_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                realm_internal_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                sub_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                provider_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                realm_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                realm_internal_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                sub_type: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRealmClientRegistrationPolicyResult]:
     """
     Use this data source to look up an existing client registration policy in a realm by name,

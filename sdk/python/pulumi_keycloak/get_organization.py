@@ -182,8 +182,8 @@ def get_organization(name: Optional[_builtins.str] = None,
         realm_internal_id=pulumi.get(__ret__, 'realm_internal_id'),
         redirect_url=pulumi.get(__ret__, 'redirect_url'))
 def get_organization_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                            realm: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            realm_internal_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            realm: pulumi.Input[Optional[_builtins.str]] = None,
+                            realm_internal_id: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationResult]:
     """
     This data source can be used to fetch properties of a Keycloak organization for
