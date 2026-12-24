@@ -26,6 +26,10 @@ import javax.annotation.Nullable;
  * 
  * For example, it will obtain automatically the primary email from the logged in account.
  * 
+ * &gt; **NOTICE:** This resource supports write-only arguments
+ * for the client secret through `clientSecretWo` and `clientSecretWoVersion`, so the secret is not stored in plan
+ * and state files. They require Terraform 1.11 or later and cannot be used together with `clientSecret`.
+ * 
  * ## Example Usage
  * 
  * <pre>
@@ -183,18 +187,48 @@ public class GithubIdentityProvider extends com.pulumi.resources.CustomResource 
         return this.clientId;
     }
     /**
-     * The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+     * The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `clientSecretWo` and `clientSecretWoVersion`.
      * 
      */
     @Export(name="clientSecret", refs={String.class}, tree="[0]")
-    private Output<String> clientSecret;
+    private Output</* @Nullable */ String> clientSecret;
 
     /**
-     * @return The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+     * @return The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `clientSecretWo` and `clientSecretWoVersion`.
      * 
      */
-    public Output<String> clientSecret() {
-        return this.clientSecret;
+    public Output<Optional<String>> clientSecret() {
+        return Codegen.optional(this.clientSecret);
+    }
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `clientSecretWoVersion`.
+     * 
+     */
+    @Export(name="clientSecretWo", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> clientSecretWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `clientSecretWoVersion`.
+     * 
+     */
+    public Output<Optional<String>> clientSecretWo() {
+        return Codegen.optional(this.clientSecretWo);
+    }
+    /**
+     * The version of `clientSecretWo`. Keycloak only receives `clientSecretWo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `clientSecretWo`.
+     * 
+     */
+    @Export(name="clientSecretWoVersion", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> clientSecretWoVersion;
+
+    /**
+     * @return The version of `clientSecretWo`. Keycloak only receives `clientSecretWo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `clientSecretWo`.
+     * 
+     */
+    public Output<Optional<String>> clientSecretWoVersion() {
+        return Codegen.optional(this.clientSecretWoVersion);
     }
     /**
      * The scopes to be sent when asking for authorization. It can be a space-separated list of scopes. Defaults to `user:email`.
@@ -501,7 +535,8 @@ public class GithubIdentityProvider extends com.pulumi.resources.CustomResource 
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
             .additionalSecretOutputs(List.of(
-                "clientSecret"
+                "clientSecret",
+                "clientSecretWo"
             ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);

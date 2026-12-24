@@ -2840,6 +2840,7 @@ class GetRealmSecurityDefenseHeaderResult(dict):
 @pulumi.output_type
 class GetRealmSmtpServerResult(dict):
     def __init__(__self__, *,
+                 allow_utf8: _builtins.bool,
                  auths: Sequence['outputs.GetRealmSmtpServerAuthResult'],
                  envelope_from: _builtins.str,
                  from_: _builtins.str,
@@ -2851,6 +2852,7 @@ class GetRealmSmtpServerResult(dict):
                  ssl: _builtins.bool,
                  starttls: _builtins.bool,
                  token_auths: Sequence['outputs.GetRealmSmtpServerTokenAuthResult']):
+        pulumi.set(__self__, "allow_utf8", allow_utf8)
         pulumi.set(__self__, "auths", auths)
         pulumi.set(__self__, "envelope_from", envelope_from)
         pulumi.set(__self__, "from_", from_)
@@ -2862,6 +2864,11 @@ class GetRealmSmtpServerResult(dict):
         pulumi.set(__self__, "ssl", ssl)
         pulumi.set(__self__, "starttls", starttls)
         pulumi.set(__self__, "token_auths", token_auths)
+
+    @_builtins.property
+    @pulumi.getter(name="allowUtf8")
+    def allow_utf8(self) -> _builtins.bool:
+        return pulumi.get(self, "allow_utf8")
 
     @_builtins.property
     @pulumi.getter

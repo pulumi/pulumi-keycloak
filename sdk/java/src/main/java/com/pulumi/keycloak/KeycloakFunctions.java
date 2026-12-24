@@ -15,6 +15,8 @@ import com.pulumi.keycloak.inputs.GetAuthenticationFlowArgs;
 import com.pulumi.keycloak.inputs.GetAuthenticationFlowPlainArgs;
 import com.pulumi.keycloak.inputs.GetClientDescriptionConverterArgs;
 import com.pulumi.keycloak.inputs.GetClientDescriptionConverterPlainArgs;
+import com.pulumi.keycloak.inputs.GetClientScopeAssignmentsArgs;
+import com.pulumi.keycloak.inputs.GetClientScopeAssignmentsPlainArgs;
 import com.pulumi.keycloak.inputs.GetGenericProtocolMapperArgs;
 import com.pulumi.keycloak.inputs.GetGenericProtocolMapperPlainArgs;
 import com.pulumi.keycloak.inputs.GetGroupArgs;
@@ -38,6 +40,7 @@ import com.pulumi.keycloak.inputs.GetWorkflowPlainArgs;
 import com.pulumi.keycloak.outputs.GetAuthenticationExecutionResult;
 import com.pulumi.keycloak.outputs.GetAuthenticationFlowResult;
 import com.pulumi.keycloak.outputs.GetClientDescriptionConverterResult;
+import com.pulumi.keycloak.outputs.GetClientScopeAssignmentsResult;
 import com.pulumi.keycloak.outputs.GetGenericProtocolMapperResult;
 import com.pulumi.keycloak.outputs.GetGroupResult;
 import com.pulumi.keycloak.outputs.GetOrganizationResult;
@@ -955,6 +958,62 @@ public final class KeycloakFunctions {
      */
     public static CompletableFuture<GetClientDescriptionConverterResult> getClientDescriptionConverterPlain(GetClientDescriptionConverterPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("keycloak:index/getClientDescriptionConverter:getClientDescriptionConverter", TypeShape.of(GetClientDescriptionConverterResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to get the default and optional client-scope assignments of a realm or of a client. Omit
+     * `clientId` to read the realm&#39;s assignments, the client scopes Keycloak assigns to every new client of that realm.
+     * 
+     */
+    public static Output<GetClientScopeAssignmentsResult> getClientScopeAssignments() {
+        return getClientScopeAssignments(GetClientScopeAssignmentsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get the default and optional client-scope assignments of a realm or of a client. Omit
+     * `clientId` to read the realm&#39;s assignments, the client scopes Keycloak assigns to every new client of that realm.
+     * 
+     */
+    public static CompletableFuture<GetClientScopeAssignmentsResult> getClientScopeAssignmentsPlain() {
+        return getClientScopeAssignmentsPlain(GetClientScopeAssignmentsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get the default and optional client-scope assignments of a realm or of a client. Omit
+     * `clientId` to read the realm&#39;s assignments, the client scopes Keycloak assigns to every new client of that realm.
+     * 
+     */
+    public static Output<GetClientScopeAssignmentsResult> getClientScopeAssignments(GetClientScopeAssignmentsArgs args) {
+        return getClientScopeAssignments(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get the default and optional client-scope assignments of a realm or of a client. Omit
+     * `clientId` to read the realm&#39;s assignments, the client scopes Keycloak assigns to every new client of that realm.
+     * 
+     */
+    public static CompletableFuture<GetClientScopeAssignmentsResult> getClientScopeAssignmentsPlain(GetClientScopeAssignmentsPlainArgs args) {
+        return getClientScopeAssignmentsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get the default and optional client-scope assignments of a realm or of a client. Omit
+     * `clientId` to read the realm&#39;s assignments, the client scopes Keycloak assigns to every new client of that realm.
+     * 
+     */
+    public static Output<GetClientScopeAssignmentsResult> getClientScopeAssignments(GetClientScopeAssignmentsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("keycloak:index/getClientScopeAssignments:getClientScopeAssignments", TypeShape.of(GetClientScopeAssignmentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to get the default and optional client-scope assignments of a realm or of a client. Omit
+     * `clientId` to read the realm&#39;s assignments, the client scopes Keycloak assigns to every new client of that realm.
+     * 
+     */
+    public static Output<GetClientScopeAssignmentsResult> getClientScopeAssignments(GetClientScopeAssignmentsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("keycloak:index/getClientScopeAssignments:getClientScopeAssignments", TypeShape.of(GetClientScopeAssignmentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to get the default and optional client-scope assignments of a realm or of a client. Omit
+     * `clientId` to read the realm&#39;s assignments, the client scopes Keycloak assigns to every new client of that realm.
+     * 
+     */
+    public static CompletableFuture<GetClientScopeAssignmentsResult> getClientScopeAssignmentsPlain(GetClientScopeAssignmentsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("keycloak:index/getClientScopeAssignments:getClientScopeAssignments", TypeShape.of(GetClientScopeAssignmentsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source can be used to fetch properties of a protocol mapper attached to a client or client scope.

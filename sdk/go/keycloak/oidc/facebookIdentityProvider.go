@@ -16,6 +16,10 @@ import (
 //
 // OIDC (OpenID Connect) identity providers allows users to authenticate through a third party system using the OIDC standard.
 //
+// > **NOTICE:** This resource supports write-only arguments
+// for the client secret through `clientSecretWo` and `clientSecretWoVersion`, so the secret is not stored in plan
+// and state files. They require Terraform 1.11 or later and cannot be used together with `clientSecret`.
+//
 // ## Example Usage
 //
 // ```go
@@ -82,8 +86,13 @@ type FacebookIdentityProvider struct {
 	AuthenticateByDefault pulumi.BoolPtrOutput `pulumi:"authenticateByDefault"`
 	// The client or client identifier registered within the identity provider.
 	ClientId pulumi.StringOutput `pulumi:"clientId"`
-	// The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
-	ClientSecret pulumi.StringOutput `pulumi:"clientSecret"`
+	// The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `clientSecretWo` and `clientSecretWoVersion`.
+	ClientSecret pulumi.StringPtrOutput `pulumi:"clientSecret"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `clientSecretWoVersion`.
+	ClientSecretWo pulumi.StringPtrOutput `pulumi:"clientSecretWo"`
+	// The version of `clientSecretWo`. Keycloak only receives `clientSecretWo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `clientSecretWo`.
+	ClientSecretWoVersion pulumi.StringPtrOutput `pulumi:"clientSecretWoVersion"`
 	// The scopes to be sent when asking for authorization. It can be a space-separated list of scopes. Defaults to `openid profile email`.
 	DefaultScopes pulumi.StringPtrOutput `pulumi:"defaultScopes"`
 	// When `true`, disables the usage of the user info service to obtain additional user information. Defaults to `false`.
@@ -136,14 +145,15 @@ func NewFacebookIdentityProvider(ctx *pulumi.Context,
 	if args.ClientId == nil {
 		return nil, errors.New("invalid value for required argument 'ClientId'")
 	}
-	if args.ClientSecret == nil {
-		return nil, errors.New("invalid value for required argument 'ClientSecret'")
-	}
 	if args.ClientSecret != nil {
-		args.ClientSecret = pulumi.ToSecret(args.ClientSecret).(pulumi.StringInput)
+		args.ClientSecret = pulumi.ToSecret(args.ClientSecret).(pulumi.StringPtrInput)
+	}
+	if args.ClientSecretWo != nil {
+		args.ClientSecretWo = pulumi.ToSecret(args.ClientSecretWo).(pulumi.StringPtrInput)
 	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
 		"clientSecret",
+		"clientSecretWo",
 	})
 	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
@@ -181,8 +191,13 @@ type facebookIdentityProviderState struct {
 	AuthenticateByDefault *bool `pulumi:"authenticateByDefault"`
 	// The client or client identifier registered within the identity provider.
 	ClientId *string `pulumi:"clientId"`
-	// The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+	// The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `clientSecretWo` and `clientSecretWoVersion`.
 	ClientSecret *string `pulumi:"clientSecret"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `clientSecretWoVersion`.
+	ClientSecretWo *string `pulumi:"clientSecretWo"`
+	// The version of `clientSecretWo`. Keycloak only receives `clientSecretWo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `clientSecretWo`.
+	ClientSecretWoVersion *string `pulumi:"clientSecretWoVersion"`
 	// The scopes to be sent when asking for authorization. It can be a space-separated list of scopes. Defaults to `openid profile email`.
 	DefaultScopes *string `pulumi:"defaultScopes"`
 	// When `true`, disables the usage of the user info service to obtain additional user information. Defaults to `false`.
@@ -238,8 +253,13 @@ type FacebookIdentityProviderState struct {
 	AuthenticateByDefault pulumi.BoolPtrInput
 	// The client or client identifier registered within the identity provider.
 	ClientId pulumi.StringPtrInput
-	// The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+	// The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `clientSecretWo` and `clientSecretWoVersion`.
 	ClientSecret pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `clientSecretWoVersion`.
+	ClientSecretWo pulumi.StringPtrInput
+	// The version of `clientSecretWo`. Keycloak only receives `clientSecretWo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `clientSecretWo`.
+	ClientSecretWoVersion pulumi.StringPtrInput
 	// The scopes to be sent when asking for authorization. It can be a space-separated list of scopes. Defaults to `openid profile email`.
 	DefaultScopes pulumi.StringPtrInput
 	// When `true`, disables the usage of the user info service to obtain additional user information. Defaults to `false`.
@@ -305,8 +325,13 @@ type facebookIdentityProviderArgs struct {
 	AuthenticateByDefault *bool `pulumi:"authenticateByDefault"`
 	// The client or client identifier registered within the identity provider.
 	ClientId string `pulumi:"clientId"`
-	// The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
-	ClientSecret string `pulumi:"clientSecret"`
+	// The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `clientSecretWo` and `clientSecretWoVersion`.
+	ClientSecret *string `pulumi:"clientSecret"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `clientSecretWoVersion`.
+	ClientSecretWo *string `pulumi:"clientSecretWo"`
+	// The version of `clientSecretWo`. Keycloak only receives `clientSecretWo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `clientSecretWo`.
+	ClientSecretWoVersion *string `pulumi:"clientSecretWoVersion"`
 	// The scopes to be sent when asking for authorization. It can be a space-separated list of scopes. Defaults to `openid profile email`.
 	DefaultScopes *string `pulumi:"defaultScopes"`
 	// When `true`, disables the usage of the user info service to obtain additional user information. Defaults to `false`.
@@ -361,8 +386,13 @@ type FacebookIdentityProviderArgs struct {
 	AuthenticateByDefault pulumi.BoolPtrInput
 	// The client or client identifier registered within the identity provider.
 	ClientId pulumi.StringInput
-	// The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
-	ClientSecret pulumi.StringInput
+	// The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `clientSecretWo` and `clientSecretWoVersion`.
+	ClientSecret pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `clientSecretWoVersion`.
+	ClientSecretWo pulumi.StringPtrInput
+	// The version of `clientSecretWo`. Keycloak only receives `clientSecretWo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `clientSecretWo`.
+	ClientSecretWoVersion pulumi.StringPtrInput
 	// The scopes to be sent when asking for authorization. It can be a space-separated list of scopes. Defaults to `openid profile email`.
 	DefaultScopes pulumi.StringPtrInput
 	// When `true`, disables the usage of the user info service to obtain additional user information. Defaults to `false`.
@@ -520,9 +550,20 @@ func (o FacebookIdentityProviderOutput) ClientId() pulumi.StringOutput {
 	return o.ApplyT(func(v *FacebookIdentityProvider) pulumi.StringOutput { return v.ClientId }).(pulumi.StringOutput)
 }
 
-// The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
-func (o FacebookIdentityProviderOutput) ClientSecret() pulumi.StringOutput {
-	return o.ApplyT(func(v *FacebookIdentityProvider) pulumi.StringOutput { return v.ClientSecret }).(pulumi.StringOutput)
+// The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `clientSecretWo` and `clientSecretWoVersion`.
+func (o FacebookIdentityProviderOutput) ClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FacebookIdentityProvider) pulumi.StringPtrOutput { return v.ClientSecret }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `clientSecretWoVersion`.
+func (o FacebookIdentityProviderOutput) ClientSecretWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FacebookIdentityProvider) pulumi.StringPtrOutput { return v.ClientSecretWo }).(pulumi.StringPtrOutput)
+}
+
+// The version of `clientSecretWo`. Keycloak only receives `clientSecretWo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `clientSecretWo`.
+func (o FacebookIdentityProviderOutput) ClientSecretWoVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FacebookIdentityProvider) pulumi.StringPtrOutput { return v.ClientSecretWoVersion }).(pulumi.StringPtrOutput)
 }
 
 // The scopes to be sent when asking for authorization. It can be a space-separated list of scopes. Defaults to `openid profile email`.

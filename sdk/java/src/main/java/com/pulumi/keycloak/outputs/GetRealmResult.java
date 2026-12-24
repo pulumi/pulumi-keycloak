@@ -37,7 +37,17 @@ public final class GetRealmResult {
     private String clientAuthenticationFlow;
     private String clientSessionIdleTimeout;
     private String clientSessionMaxLifespan;
+    /**
+     * @deprecated Use the data source `keycloak.ClientScopeAssignments` instead.
+     * 
+     */
+    @Deprecated
     private List<String> defaultDefaultClientScopes;
+    /**
+     * @deprecated Use the data source `keycloak.ClientScopeAssignments` instead.
+     * 
+     */
+    @Deprecated
     private List<String> defaultOptionalClientScopes;
     private String defaultSignatureAlgorithm;
     private String directGrantFlow;
@@ -133,9 +143,19 @@ public final class GetRealmResult {
     public String clientSessionMaxLifespan() {
         return this.clientSessionMaxLifespan;
     }
+    /**
+     * @deprecated Use the data source `keycloak.ClientScopeAssignments` instead.
+     * 
+     */
+    @Deprecated
     public List<String> defaultDefaultClientScopes() {
         return this.defaultDefaultClientScopes;
     }
+    /**
+     * @deprecated Use the data source `keycloak.ClientScopeAssignments` instead.
+     * 
+     */
+    @Deprecated
     public List<String> defaultOptionalClientScopes() {
         return this.defaultOptionalClientScopes;
     }

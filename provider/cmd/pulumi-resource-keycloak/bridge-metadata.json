@@ -21,6 +21,10 @@
                 "current": "keycloak:authentication/executionConfig:ExecutionConfig",
                 "majorVersion": 6
             },
+            "keycloak_authentication_execution_requirement": {
+                "current": "keycloak:authentication/executionRequirement:ExecutionRequirement",
+                "majorVersion": 6
+            },
             "keycloak_authentication_flow": {
                 "current": "keycloak:authentication/flow:Flow",
                 "majorVersion": 6
@@ -1101,6 +1105,18 @@
                         "maxItemsOne": false
                     },
                     "web_origins": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "keycloak_client_scope_assignments": {
+                "current": "keycloak:index/getClientScopeAssignments:getClientScopeAssignments",
+                "majorVersion": 6,
+                "fields": {
+                    "default_scopes": {
+                        "maxItemsOne": false
+                    },
+                    "optional_scopes": {
                         "maxItemsOne": false
                     }
                 }

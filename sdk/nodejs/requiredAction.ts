@@ -116,7 +116,7 @@ export class RequiredAction extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+     * An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
      */
     declare public readonly priority: pulumi.Output<number>;
     /**
@@ -193,7 +193,7 @@ export interface RequiredActionState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+     * An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
      */
     priority?: pulumi.Input<number | undefined>;
     /**
@@ -231,7 +231,7 @@ export interface RequiredActionArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+     * An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
      */
     priority?: pulumi.Input<number | undefined>;
     /**

@@ -9,6 +9,10 @@ import * as utilities from "../utilities";
  *
  * OIDC (OpenID Connect) identity providers allows users to authenticate through a third party system using the OIDC standard.
  *
+ * > **NOTICE:** This resource supports write-only arguments
+ * for the client secret through `clientSecretWo` and `clientSecretWoVersion`, so the secret is not stored in plan
+ * and state files. They require Terraform 1.11 or later and cannot be used together with `clientSecret`.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -106,9 +110,18 @@ export class GoogleIdentityProvider extends pulumi.CustomResource {
      */
     declare public readonly clientId: pulumi.Output<string>;
     /**
-     * The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+     * The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `clientSecretWo` and `clientSecretWoVersion`.
      */
-    declare public readonly clientSecret: pulumi.Output<string>;
+    declare public readonly clientSecret: pulumi.Output<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `clientSecretWoVersion`.
+     */
+    declare public readonly clientSecretWo: pulumi.Output<string | undefined>;
+    /**
+     * The version of `clientSecretWo`. Keycloak only receives `clientSecretWo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `clientSecretWo`.
+     */
+    declare public readonly clientSecretWoVersion: pulumi.Output<string | undefined>;
     /**
      * The scopes to be sent when asking for authorization. It can be a space-separated list of scopes. Defaults to `openid profile email`.
      */
@@ -207,7 +220,7 @@ export class GoogleIdentityProvider extends pulumi.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param opts A bag of options that control this resource's behavior.
      */
-    constructor(name: string, args: GoogleIdentityProviderArgs, opts?: pulumi.CustomResourceOptions)
+    constructor(name: string, args?: GoogleIdentityProviderArgs, opts?: pulumi.CustomResourceOptions)
     constructor(name: string, argsOrState?: GoogleIdentityProviderArgs | GoogleIdentityProviderState, opts?: pulumi.CustomResourceOptions) {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
@@ -220,6 +233,8 @@ export class GoogleIdentityProvider extends pulumi.CustomResource {
             resourceInputs["authenticateByDefault"] = state?.authenticateByDefault;
             resourceInputs["clientId"] = state?.clientId;
             resourceInputs["clientSecret"] = state?.clientSecret;
+            resourceInputs["clientSecretWo"] = state?.clientSecretWo;
+            resourceInputs["clientSecretWoVersion"] = state?.clientSecretWoVersion;
             resourceInputs["defaultScopes"] = state?.defaultScopes;
             resourceInputs["disableUserInfo"] = state?.disableUserInfo;
             resourceInputs["displayName"] = state?.displayName;
@@ -246,9 +261,6 @@ export class GoogleIdentityProvider extends pulumi.CustomResource {
             resourceInputs["useUserIpParam"] = state?.useUserIpParam;
         } else {
             const args = argsOrState as GoogleIdentityProviderArgs | undefined;
-            if (args?.clientSecret === undefined && !opts.urn) {
-                throw new Error("Missing required property 'clientSecret'");
-            }
             resourceInputs["acceptsPromptNoneForwardFromClient"] = args?.acceptsPromptNoneForwardFromClient;
             resourceInputs["addReadTokenRoleOnCreate"] = args?.addReadTokenRoleOnCreate;
             resourceInputs["alias"] = args?.alias;
@@ -256,6 +268,8 @@ export class GoogleIdentityProvider extends pulumi.CustomResource {
             resourceInputs["authenticateByDefault"] = args?.authenticateByDefault;
             resourceInputs["clientId"] = args?.clientId;
             resourceInputs["clientSecret"] = args?.clientSecret ? pulumi.secret(args.clientSecret) : undefined;
+            resourceInputs["clientSecretWo"] = args?.clientSecretWo ? pulumi.secret(args.clientSecretWo) : undefined;
+            resourceInputs["clientSecretWoVersion"] = args?.clientSecretWoVersion;
             resourceInputs["defaultScopes"] = args?.defaultScopes;
             resourceInputs["disableUserInfo"] = args?.disableUserInfo;
             resourceInputs["displayName"] = args?.displayName;
@@ -282,7 +296,7 @@ export class GoogleIdentityProvider extends pulumi.CustomResource {
             resourceInputs["internalId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["clientSecret"] };
+        const secretOpts = { additionalSecretOutputs: ["clientSecret", "clientSecretWo"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(GoogleIdentityProvider.__pulumiType, name, resourceInputs, opts);
     }
@@ -317,9 +331,18 @@ export interface GoogleIdentityProviderState {
      */
     clientId?: pulumi.Input<string | undefined>;
     /**
-     * The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+     * The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `clientSecretWo` and `clientSecretWoVersion`.
      */
     clientSecret?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `clientSecretWoVersion`.
+     */
+    clientSecretWo?: pulumi.Input<string | undefined>;
+    /**
+     * The version of `clientSecretWo`. Keycloak only receives `clientSecretWo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `clientSecretWo`.
+     */
+    clientSecretWoVersion?: pulumi.Input<string | undefined>;
     /**
      * The scopes to be sent when asking for authorization. It can be a space-separated list of scopes. Defaults to `openid profile email`.
      */
@@ -441,9 +464,18 @@ export interface GoogleIdentityProviderArgs {
      */
     clientId?: pulumi.Input<string | undefined>;
     /**
-     * The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+     * The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `clientSecretWo` and `clientSecretWoVersion`.
      */
-    clientSecret: pulumi.Input<string>;
+    clientSecret?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `clientSecretWoVersion`.
+     */
+    clientSecretWo?: pulumi.Input<string | undefined>;
+    /**
+     * The version of `clientSecretWo`. Keycloak only receives `clientSecretWo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `clientSecretWo`.
+     */
+    clientSecretWoVersion?: pulumi.Input<string | undefined>;
     /**
      * The scopes to be sent when asking for authorization. It can be a space-separated list of scopes. Defaults to `openid profile email`.
      */

@@ -108,18 +108,50 @@ public final class OpenshiftV4IdentityProviderState extends com.pulumi.resources
     }
 
     /**
-     * The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+     * The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `clientSecretWo` and `clientSecretWoVersion`.
      * 
      */
     @Import(name="clientSecret")
     private @Nullable Output<String> clientSecret;
 
     /**
-     * @return The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+     * @return The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `clientSecretWo` and `clientSecretWoVersion`.
      * 
      */
     public Optional<Output<String>> clientSecret() {
         return Optional.ofNullable(this.clientSecret);
+    }
+
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `clientSecretWoVersion`.
+     * 
+     */
+    @Import(name="clientSecretWo")
+    private @Nullable Output<String> clientSecretWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `clientSecretWoVersion`.
+     * 
+     */
+    public Optional<Output<String>> clientSecretWo() {
+        return Optional.ofNullable(this.clientSecretWo);
+    }
+
+    /**
+     * The version of `clientSecretWo`. Keycloak only receives `clientSecretWo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `clientSecretWo`.
+     * 
+     */
+    @Import(name="clientSecretWoVersion")
+    private @Nullable Output<String> clientSecretWoVersion;
+
+    /**
+     * @return The version of `clientSecretWo`. Keycloak only receives `clientSecretWo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `clientSecretWo`.
+     * 
+     */
+    public Optional<Output<String>> clientSecretWoVersion() {
+        return Optional.ofNullable(this.clientSecretWoVersion);
     }
 
     /**
@@ -401,6 +433,8 @@ public final class OpenshiftV4IdentityProviderState extends com.pulumi.resources
         this.baseUrl = $.baseUrl;
         this.clientId = $.clientId;
         this.clientSecret = $.clientSecret;
+        this.clientSecretWo = $.clientSecretWo;
+        this.clientSecretWoVersion = $.clientSecretWoVersion;
         this.defaultScopes = $.defaultScopes;
         this.displayName = $.displayName;
         this.enabled = $.enabled;
@@ -567,7 +601,7 @@ public final class OpenshiftV4IdentityProviderState extends com.pulumi.resources
         }
 
         /**
-         * @param clientSecret The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+         * @param clientSecret The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `clientSecretWo` and `clientSecretWoVersion`.
          * 
          * @return builder
          * 
@@ -578,13 +612,57 @@ public final class OpenshiftV4IdentityProviderState extends com.pulumi.resources
         }
 
         /**
-         * @param clientSecret The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+         * @param clientSecret The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `clientSecretWo` and `clientSecretWoVersion`.
          * 
          * @return builder
          * 
          */
         public Builder clientSecret(String clientSecret) {
             return clientSecret(Output.of(clientSecret));
+        }
+
+        /**
+         * @param clientSecretWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `clientSecretWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clientSecretWo(@Nullable Output<String> clientSecretWo) {
+            $.clientSecretWo = clientSecretWo;
+            return this;
+        }
+
+        /**
+         * @param clientSecretWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `clientSecretWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clientSecretWo(String clientSecretWo) {
+            return clientSecretWo(Output.of(clientSecretWo));
+        }
+
+        /**
+         * @param clientSecretWoVersion The version of `clientSecretWo`. Keycloak only receives `clientSecretWo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `clientSecretWo`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clientSecretWoVersion(@Nullable Output<String> clientSecretWoVersion) {
+            $.clientSecretWoVersion = clientSecretWoVersion;
+            return this;
+        }
+
+        /**
+         * @param clientSecretWoVersion The version of `clientSecretWo`. Keycloak only receives `clientSecretWo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `clientSecretWo`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clientSecretWoVersion(String clientSecretWoVersion) {
+            return clientSecretWoVersion(Output.of(clientSecretWoVersion));
         }
 
         /**

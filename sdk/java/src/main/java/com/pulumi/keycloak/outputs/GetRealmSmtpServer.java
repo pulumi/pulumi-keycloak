@@ -14,6 +14,7 @@ import java.util.Objects;
 
 @CustomType
 public final class GetRealmSmtpServer {
+    private Boolean allowUtf8;
     private List<GetRealmSmtpServerAuth> auths;
     private String envelopeFrom;
     private String from;
@@ -27,6 +28,9 @@ public final class GetRealmSmtpServer {
     private List<GetRealmSmtpServerTokenAuth> tokenAuths;
 
     private GetRealmSmtpServer() {}
+    public Boolean allowUtf8() {
+        return this.allowUtf8;
+    }
     public List<GetRealmSmtpServerAuth> auths() {
         return this.auths;
     }
@@ -70,6 +74,7 @@ public final class GetRealmSmtpServer {
     }
     @CustomType.Builder
     public static final class Builder {
+        private Boolean allowUtf8;
         private List<GetRealmSmtpServerAuth> auths;
         private String envelopeFrom;
         private String from;
@@ -84,6 +89,7 @@ public final class GetRealmSmtpServer {
         public Builder() {}
         public Builder(GetRealmSmtpServer defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.allowUtf8 = defaults.allowUtf8;
     	      this.auths = defaults.auths;
     	      this.envelopeFrom = defaults.envelopeFrom;
     	      this.from = defaults.from;
@@ -97,6 +103,14 @@ public final class GetRealmSmtpServer {
     	      this.tokenAuths = defaults.tokenAuths;
         }
 
+        @CustomType.Setter
+        public Builder allowUtf8(Boolean allowUtf8) {
+            if (allowUtf8 == null) {
+              throw new MissingRequiredPropertyException("GetRealmSmtpServer", "allowUtf8");
+            }
+            this.allowUtf8 = allowUtf8;
+            return this;
+        }
         @CustomType.Setter
         public Builder auths(List<GetRealmSmtpServerAuth> auths) {
             if (auths == null) {
@@ -193,6 +207,7 @@ public final class GetRealmSmtpServer {
         }
         public GetRealmSmtpServer build() {
             final var _resultValue = new GetRealmSmtpServer();
+            _resultValue.allowUtf8 = allowUtf8;
             _resultValue.auths = auths;
             _resultValue.envelopeFrom = envelopeFrom;
             _resultValue.from = from;

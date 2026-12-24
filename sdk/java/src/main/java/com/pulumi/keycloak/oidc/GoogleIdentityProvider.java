@@ -22,6 +22,10 @@ import javax.annotation.Nullable;
  * 
  * OIDC (OpenID Connect) identity providers allows users to authenticate through a third party system using the OIDC standard.
  * 
+ * &gt; **NOTICE:** This resource supports write-only arguments
+ * for the client secret through `clientSecretWo` and `clientSecretWoVersion`, so the secret is not stored in plan
+ * and state files. They require Terraform 1.11 or later and cannot be used together with `clientSecret`.
+ * 
  * ## Example Usage
  * 
  * <pre>
@@ -166,18 +170,48 @@ public class GoogleIdentityProvider extends com.pulumi.resources.CustomResource 
         return this.clientId;
     }
     /**
-     * The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+     * The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `clientSecretWo` and `clientSecretWoVersion`.
      * 
      */
     @Export(name="clientSecret", refs={String.class}, tree="[0]")
-    private Output<String> clientSecret;
+    private Output</* @Nullable */ String> clientSecret;
 
     /**
-     * @return The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+     * @return The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `clientSecretWo` and `clientSecretWoVersion`.
      * 
      */
-    public Output<String> clientSecret() {
-        return this.clientSecret;
+    public Output<Optional<String>> clientSecret() {
+        return Codegen.optional(this.clientSecret);
+    }
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `clientSecretWoVersion`.
+     * 
+     */
+    @Export(name="clientSecretWo", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> clientSecretWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `clientSecretWoVersion`.
+     * 
+     */
+    public Output<Optional<String>> clientSecretWo() {
+        return Codegen.optional(this.clientSecretWo);
+    }
+    /**
+     * The version of `clientSecretWo`. Keycloak only receives `clientSecretWo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `clientSecretWo`.
+     * 
+     */
+    @Export(name="clientSecretWoVersion", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> clientSecretWoVersion;
+
+    /**
+     * @return The version of `clientSecretWo`. Keycloak only receives `clientSecretWo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `clientSecretWo`.
+     * 
+     */
+    public Output<Optional<String>> clientSecretWoVersion() {
+        return Codegen.optional(this.clientSecretWoVersion);
     }
     /**
      * The scopes to be sent when asking for authorization. It can be a space-separated list of scopes. Defaults to `openid profile email`.
@@ -512,7 +546,7 @@ public class GoogleIdentityProvider extends com.pulumi.resources.CustomResource 
      * @param name The _unique_ name of the resulting resource.
      * @param args The arguments to use to populate this resource's properties.
      */
-    public GoogleIdentityProvider(java.lang.String name, GoogleIdentityProviderArgs args) {
+    public GoogleIdentityProvider(java.lang.String name, @Nullable GoogleIdentityProviderArgs args) {
         this(name, args, null);
     }
     /**
@@ -521,7 +555,7 @@ public class GoogleIdentityProvider extends com.pulumi.resources.CustomResource 
      * @param args The arguments to use to populate this resource's properties.
      * @param options A bag of options that control this resource's behavior.
      */
-    public GoogleIdentityProvider(java.lang.String name, GoogleIdentityProviderArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    public GoogleIdentityProvider(java.lang.String name, @Nullable GoogleIdentityProviderArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         super("keycloak:oidc/googleIdentityProvider:GoogleIdentityProvider", name, makeArgs(args, options), makeResourceOptions(options, Codegen.empty()), false);
     }
 
@@ -529,7 +563,7 @@ public class GoogleIdentityProvider extends com.pulumi.resources.CustomResource 
         super("keycloak:oidc/googleIdentityProvider:GoogleIdentityProvider", name, state, makeResourceOptions(options, id), false);
     }
 
-    private static GoogleIdentityProviderArgs makeArgs(GoogleIdentityProviderArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    private static GoogleIdentityProviderArgs makeArgs(@Nullable GoogleIdentityProviderArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         if (options != null && options.getUrn().isPresent()) {
             return null;
         }
@@ -540,7 +574,8 @@ public class GoogleIdentityProvider extends com.pulumi.resources.CustomResource 
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
             .additionalSecretOutputs(List.of(
-                "clientSecret"
+                "clientSecret",
+                "clientSecretWo"
             ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);

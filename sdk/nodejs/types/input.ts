@@ -90,6 +90,7 @@ export interface GetRealmSecurityDefenseHeaderArgs {
 }
 
 export interface GetRealmSmtpServer {
+    allowUtf8?: boolean;
     auths?: inputs.GetRealmSmtpServerAuth[];
     envelopeFrom?: string;
     from?: string;
@@ -104,6 +105,7 @@ export interface GetRealmSmtpServer {
 }
 
 export interface GetRealmSmtpServerArgs {
+    allowUtf8?: pulumi.Input<boolean | undefined>;
     auths?: pulumi.Input<pulumi.Input<inputs.GetRealmSmtpServerAuthArgs>[] | undefined>;
     envelopeFrom?: pulumi.Input<string | undefined>;
     from?: pulumi.Input<string | undefined>;

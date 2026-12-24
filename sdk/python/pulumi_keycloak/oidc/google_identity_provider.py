@@ -19,13 +19,15 @@ __all__ = ['GoogleIdentityProviderArgs', 'GoogleIdentityProvider']
 @pulumi.input_type
 class GoogleIdentityProviderArgs:
     def __init__(__self__, *,
-                 client_secret: pulumi.Input[_builtins.str],
                  accepts_prompt_none_forward_from_client: pulumi.Input[Optional[_builtins.bool]] = None,
                  add_read_token_role_on_create: pulumi.Input[Optional[_builtins.bool]] = None,
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
                  allow_admin_role_mapping: pulumi.Input[Optional[_builtins.bool]] = None,
                  authenticate_by_default: pulumi.Input[Optional[_builtins.bool]] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_secret: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_secret_wo_version: pulumi.Input[Optional[_builtins.str]] = None,
                  default_scopes: pulumi.Input[Optional[_builtins.str]] = None,
                  disable_user_info: pulumi.Input[Optional[_builtins.bool]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -52,13 +54,16 @@ class GoogleIdentityProviderArgs:
         """
         The set of arguments for constructing a GoogleIdentityProvider resource.
 
-        :param pulumi.Input[_builtins.str] client_secret: The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
         :param pulumi.Input[_builtins.bool] accepts_prompt_none_forward_from_client: When `true`, unauthenticated requests with `prompt=none` will be forwarded to Google instead of returning an error. Defaults to `false`.
         :param pulumi.Input[_builtins.bool] add_read_token_role_on_create: When `true`, new users will be able to read stored tokens. This will automatically assign the `broker.read-token` role. Defaults to `false`.
         :param pulumi.Input[_builtins.str] alias: The alias for the Google identity provider.
         :param pulumi.Input[_builtins.bool] allow_admin_role_mapping: Allow identity provider mappers to grant administrative roles, either directly or through group membership. Requires Keycloak 26.8 or later, and the manage-realm permission to enable.
         :param pulumi.Input[_builtins.bool] authenticate_by_default: Enable/disable authenticate users by default.
         :param pulumi.Input[_builtins.str] client_id: The client or client identifier registered within the identity provider.
+        :param pulumi.Input[_builtins.str] client_secret: The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `client_secret_wo` and `client_secret_wo_version`.
+        :param pulumi.Input[_builtins.str] client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `client_secret_wo_version`.
+        :param pulumi.Input[_builtins.str] client_secret_wo_version: The version of `client_secret_wo`. Keycloak only receives `client_secret_wo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `client_secret_wo`.
         :param pulumi.Input[_builtins.str] default_scopes: The scopes to be sent when asking for authorization. It can be a space-separated list of scopes. Defaults to `openid profile email`.
         :param pulumi.Input[_builtins.bool] disable_user_info: When `true`, disables the usage of the user info service to obtain additional user information. Defaults to `false`.
         :param pulumi.Input[_builtins.str] display_name: Display name for the Google identity provider in the GUI.
@@ -81,7 +86,6 @@ class GoogleIdentityProviderArgs:
         :param pulumi.Input[_builtins.bool] trust_email: When `true`, email addresses for users in this provider will automatically be verified regardless of the realm's email verification policy. Defaults to `false`.
         :param pulumi.Input[_builtins.bool] use_user_ip_param: Sets the "userIp" query parameter when querying Google's User Info service. This will use the user's IP address. This is useful if Google is throttling Keycloak's access to the User Info service.
         """
-        pulumi.set(__self__, "client_secret", client_secret)
         if accepts_prompt_none_forward_from_client is not None:
             pulumi.set(__self__, "accepts_prompt_none_forward_from_client", accepts_prompt_none_forward_from_client)
         if add_read_token_role_on_create is not None:
@@ -94,6 +98,12 @@ class GoogleIdentityProviderArgs:
             pulumi.set(__self__, "authenticate_by_default", authenticate_by_default)
         if client_id is not None:
             pulumi.set(__self__, "client_id", client_id)
+        if client_secret is not None:
+            pulumi.set(__self__, "client_secret", client_secret)
+        if client_secret_wo is not None:
+            pulumi.set(__self__, "client_secret_wo", client_secret_wo)
+        if client_secret_wo_version is not None:
+            pulumi.set(__self__, "client_secret_wo_version", client_secret_wo_version)
         if default_scopes is not None:
             pulumi.set(__self__, "default_scopes", default_scopes)
         if disable_user_info is not None:
@@ -140,18 +150,6 @@ class GoogleIdentityProviderArgs:
             pulumi.set(__self__, "trust_email", trust_email)
         if use_user_ip_param is not None:
             pulumi.set(__self__, "use_user_ip_param", use_user_ip_param)
-
-    @_builtins.property
-    @pulumi.getter(name="clientSecret")
-    def client_secret(self) -> pulumi.Input[_builtins.str]:
-        """
-        The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
-        """
-        return pulumi.get(self, "client_secret")
-
-    @client_secret.setter
-    def client_secret(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "client_secret", value)
 
     @_builtins.property
     @pulumi.getter(name="acceptsPromptNoneForwardFromClient")
@@ -224,6 +222,43 @@ class GoogleIdentityProviderArgs:
     @client_id.setter
     def client_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "client_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecret")
+    def client_secret(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `client_secret_wo` and `client_secret_wo_version`.
+        """
+        return pulumi.get(self, "client_secret")
+
+    @client_secret.setter
+    def client_secret(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "client_secret", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecretWo")
+    def client_secret_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `client_secret_wo_version`.
+        """
+        return pulumi.get(self, "client_secret_wo")
+
+    @client_secret_wo.setter
+    def client_secret_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "client_secret_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecretWoVersion")
+    def client_secret_wo_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The version of `client_secret_wo`. Keycloak only receives `client_secret_wo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `client_secret_wo`.
+        """
+        return pulumi.get(self, "client_secret_wo_version")
+
+    @client_secret_wo_version.setter
+    def client_secret_wo_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "client_secret_wo_version", value)
 
     @_builtins.property
     @pulumi.getter(name="defaultScopes")
@@ -506,6 +541,8 @@ class _GoogleIdentityProviderState:
                  authenticate_by_default: pulumi.Input[Optional[_builtins.bool]] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  client_secret: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_secret_wo_version: pulumi.Input[Optional[_builtins.str]] = None,
                  default_scopes: pulumi.Input[Optional[_builtins.str]] = None,
                  disable_user_info: pulumi.Input[Optional[_builtins.bool]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -539,7 +576,10 @@ class _GoogleIdentityProviderState:
         :param pulumi.Input[_builtins.bool] allow_admin_role_mapping: Allow identity provider mappers to grant administrative roles, either directly or through group membership. Requires Keycloak 26.8 or later, and the manage-realm permission to enable.
         :param pulumi.Input[_builtins.bool] authenticate_by_default: Enable/disable authenticate users by default.
         :param pulumi.Input[_builtins.str] client_id: The client or client identifier registered within the identity provider.
-        :param pulumi.Input[_builtins.str] client_secret: The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+        :param pulumi.Input[_builtins.str] client_secret: The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `client_secret_wo` and `client_secret_wo_version`.
+        :param pulumi.Input[_builtins.str] client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `client_secret_wo_version`.
+        :param pulumi.Input[_builtins.str] client_secret_wo_version: The version of `client_secret_wo`. Keycloak only receives `client_secret_wo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `client_secret_wo`.
         :param pulumi.Input[_builtins.str] default_scopes: The scopes to be sent when asking for authorization. It can be a space-separated list of scopes. Defaults to `openid profile email`.
         :param pulumi.Input[_builtins.bool] disable_user_info: When `true`, disables the usage of the user info service to obtain additional user information. Defaults to `false`.
         :param pulumi.Input[_builtins.str] display_name: Display name for the Google identity provider in the GUI.
@@ -577,6 +617,10 @@ class _GoogleIdentityProviderState:
             pulumi.set(__self__, "client_id", client_id)
         if client_secret is not None:
             pulumi.set(__self__, "client_secret", client_secret)
+        if client_secret_wo is not None:
+            pulumi.set(__self__, "client_secret_wo", client_secret_wo)
+        if client_secret_wo_version is not None:
+            pulumi.set(__self__, "client_secret_wo_version", client_secret_wo_version)
         if default_scopes is not None:
             pulumi.set(__self__, "default_scopes", default_scopes)
         if disable_user_info is not None:
@@ -702,13 +746,38 @@ class _GoogleIdentityProviderState:
     @pulumi.getter(name="clientSecret")
     def client_secret(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+        The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `client_secret_wo` and `client_secret_wo_version`.
         """
         return pulumi.get(self, "client_secret")
 
     @client_secret.setter
     def client_secret(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "client_secret", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecretWo")
+    def client_secret_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `client_secret_wo_version`.
+        """
+        return pulumi.get(self, "client_secret_wo")
+
+    @client_secret_wo.setter
+    def client_secret_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "client_secret_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecretWoVersion")
+    def client_secret_wo_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The version of `client_secret_wo`. Keycloak only receives `client_secret_wo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `client_secret_wo`.
+        """
+        return pulumi.get(self, "client_secret_wo_version")
+
+    @client_secret_wo_version.setter
+    def client_secret_wo_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "client_secret_wo_version", value)
 
     @_builtins.property
     @pulumi.getter(name="defaultScopes")
@@ -1006,6 +1075,8 @@ class GoogleIdentityProvider(pulumi.CustomResource):
                  authenticate_by_default: pulumi.Input[Optional[_builtins.bool]] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  client_secret: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_secret_wo_version: pulumi.Input[Optional[_builtins.str]] = None,
                  default_scopes: pulumi.Input[Optional[_builtins.str]] = None,
                  disable_user_info: pulumi.Input[Optional[_builtins.bool]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1034,6 +1105,10 @@ class GoogleIdentityProvider(pulumi.CustomResource):
         Allows for creating and managing OIDC Identity Providers within Keycloak.
 
         OIDC (OpenID Connect) identity providers allows users to authenticate through a third party system using the OIDC standard.
+
+        > **NOTICE:** This resource supports write-only arguments
+        for the client secret through `client_secret_wo` and `client_secret_wo_version`, so the secret is not stored in plan
+        and state files. They require Terraform 1.11 or later and cannot be used together with `client_secret`.
 
         ## Example Usage
 
@@ -1075,7 +1150,10 @@ class GoogleIdentityProvider(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] allow_admin_role_mapping: Allow identity provider mappers to grant administrative roles, either directly or through group membership. Requires Keycloak 26.8 or later, and the manage-realm permission to enable.
         :param pulumi.Input[_builtins.bool] authenticate_by_default: Enable/disable authenticate users by default.
         :param pulumi.Input[_builtins.str] client_id: The client or client identifier registered within the identity provider.
-        :param pulumi.Input[_builtins.str] client_secret: The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+        :param pulumi.Input[_builtins.str] client_secret: The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `client_secret_wo` and `client_secret_wo_version`.
+        :param pulumi.Input[_builtins.str] client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `client_secret_wo_version`.
+        :param pulumi.Input[_builtins.str] client_secret_wo_version: The version of `client_secret_wo`. Keycloak only receives `client_secret_wo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `client_secret_wo`.
         :param pulumi.Input[_builtins.str] default_scopes: The scopes to be sent when asking for authorization. It can be a space-separated list of scopes. Defaults to `openid profile email`.
         :param pulumi.Input[_builtins.bool] disable_user_info: When `true`, disables the usage of the user info service to obtain additional user information. Defaults to `false`.
         :param pulumi.Input[_builtins.str] display_name: Display name for the Google identity provider in the GUI.
@@ -1102,12 +1180,16 @@ class GoogleIdentityProvider(pulumi.CustomResource):
     @overload
     def __init__(__self__,
                  resource_name: str,
-                 args: GoogleIdentityProviderArgs,
+                 args: Optional[GoogleIdentityProviderArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Allows for creating and managing OIDC Identity Providers within Keycloak.
 
         OIDC (OpenID Connect) identity providers allows users to authenticate through a third party system using the OIDC standard.
+
+        > **NOTICE:** This resource supports write-only arguments
+        for the client secret through `client_secret_wo` and `client_secret_wo_version`, so the secret is not stored in plan
+        and state files. They require Terraform 1.11 or later and cannot be used together with `client_secret`.
 
         ## Example Usage
 
@@ -1163,6 +1245,8 @@ class GoogleIdentityProvider(pulumi.CustomResource):
                  authenticate_by_default: pulumi.Input[Optional[_builtins.bool]] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  client_secret: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_secret_wo_version: pulumi.Input[Optional[_builtins.str]] = None,
                  default_scopes: pulumi.Input[Optional[_builtins.str]] = None,
                  disable_user_info: pulumi.Input[Optional[_builtins.bool]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1201,9 +1285,9 @@ class GoogleIdentityProvider(pulumi.CustomResource):
             __props__.__dict__["allow_admin_role_mapping"] = allow_admin_role_mapping
             __props__.__dict__["authenticate_by_default"] = authenticate_by_default
             __props__.__dict__["client_id"] = client_id
-            if client_secret is None and not opts.urn:
-                raise TypeError("Missing required property 'client_secret'")
             __props__.__dict__["client_secret"] = None if client_secret is None else pulumi.Output.secret(client_secret)
+            __props__.__dict__["client_secret_wo"] = None if client_secret_wo is None else pulumi.Output.secret(client_secret_wo)
+            __props__.__dict__["client_secret_wo_version"] = client_secret_wo_version
             __props__.__dict__["default_scopes"] = default_scopes
             __props__.__dict__["disable_user_info"] = disable_user_info
             __props__.__dict__["display_name"] = display_name
@@ -1228,7 +1312,7 @@ class GoogleIdentityProvider(pulumi.CustomResource):
             __props__.__dict__["trust_email"] = trust_email
             __props__.__dict__["use_user_ip_param"] = use_user_ip_param
             __props__.__dict__["internal_id"] = None
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["clientSecret"])
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["clientSecret", "clientSecretWo"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(GoogleIdentityProvider, __self__).__init__(
             'keycloak:oidc/googleIdentityProvider:GoogleIdentityProvider',
@@ -1247,6 +1331,8 @@ class GoogleIdentityProvider(pulumi.CustomResource):
             authenticate_by_default: pulumi.Input[Optional[_builtins.bool]] = None,
             client_id: pulumi.Input[Optional[_builtins.str]] = None,
             client_secret: pulumi.Input[Optional[_builtins.str]] = None,
+            client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            client_secret_wo_version: pulumi.Input[Optional[_builtins.str]] = None,
             default_scopes: pulumi.Input[Optional[_builtins.str]] = None,
             disable_user_info: pulumi.Input[Optional[_builtins.bool]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1284,7 +1370,10 @@ class GoogleIdentityProvider(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] allow_admin_role_mapping: Allow identity provider mappers to grant administrative roles, either directly or through group membership. Requires Keycloak 26.8 or later, and the manage-realm permission to enable.
         :param pulumi.Input[_builtins.bool] authenticate_by_default: Enable/disable authenticate users by default.
         :param pulumi.Input[_builtins.str] client_id: The client or client identifier registered within the identity provider.
-        :param pulumi.Input[_builtins.str] client_secret: The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+        :param pulumi.Input[_builtins.str] client_secret: The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `client_secret_wo` and `client_secret_wo_version`.
+        :param pulumi.Input[_builtins.str] client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `client_secret_wo_version`.
+        :param pulumi.Input[_builtins.str] client_secret_wo_version: The version of `client_secret_wo`. Keycloak only receives `client_secret_wo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `client_secret_wo`.
         :param pulumi.Input[_builtins.str] default_scopes: The scopes to be sent when asking for authorization. It can be a space-separated list of scopes. Defaults to `openid profile email`.
         :param pulumi.Input[_builtins.bool] disable_user_info: When `true`, disables the usage of the user info service to obtain additional user information. Defaults to `false`.
         :param pulumi.Input[_builtins.str] display_name: Display name for the Google identity provider in the GUI.
@@ -1319,6 +1408,8 @@ class GoogleIdentityProvider(pulumi.CustomResource):
         __props__.__dict__["authenticate_by_default"] = authenticate_by_default
         __props__.__dict__["client_id"] = client_id
         __props__.__dict__["client_secret"] = client_secret
+        __props__.__dict__["client_secret_wo"] = client_secret_wo
+        __props__.__dict__["client_secret_wo_version"] = client_secret_wo_version
         __props__.__dict__["default_scopes"] = default_scopes
         __props__.__dict__["disable_user_info"] = disable_user_info
         __props__.__dict__["display_name"] = display_name
@@ -1355,6 +1446,8 @@ class GoogleIdentityProvider(pulumi.CustomResource):
             authenticate_by_default: pulumi.Input[Optional[_builtins.bool]] = None,
             client_id: pulumi.Input[Optional[_builtins.str]] = None,
             client_secret: pulumi.Input[Optional[_builtins.str]] = None,
+            client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            client_secret_wo_version: pulumi.Input[Optional[_builtins.str]] = None,
             default_scopes: pulumi.Input[Optional[_builtins.str]] = None,
             disable_user_info: pulumi.Input[Optional[_builtins.bool]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1387,6 +1480,8 @@ class GoogleIdentityProvider(pulumi.CustomResource):
         __props__["authenticateByDefault"] = authenticate_by_default
         __props__["clientId"] = client_id
         __props__["clientSecret"] = client_secret
+        __props__["clientSecretWo"] = client_secret_wo
+        __props__["clientSecretWoVersion"] = client_secret_wo_version
         __props__["defaultScopes"] = default_scopes
         __props__["disableUserInfo"] = disable_user_info
         __props__["displayName"] = display_name
@@ -1463,11 +1558,28 @@ class GoogleIdentityProvider(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="clientSecret")
-    def client_secret(self) -> pulumi.Output[_builtins.str]:
+    def client_secret(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+        The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `client_secret_wo` and `client_secret_wo_version`.
         """
         return pulumi.get(self, "client_secret")
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecretWo")
+    def client_secret_wo(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `client_secret_wo_version`.
+        """
+        return pulumi.get(self, "client_secret_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecretWoVersion")
+    def client_secret_wo_version(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The version of `client_secret_wo`. Keycloak only receives `client_secret_wo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `client_secret_wo`.
+        """
+        return pulumi.get(self, "client_secret_wo_version")
 
     @_builtins.property
     @pulumi.getter(name="defaultScopes")

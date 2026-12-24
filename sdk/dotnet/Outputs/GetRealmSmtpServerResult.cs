@@ -13,6 +13,7 @@ namespace Pulumi.Keycloak.Outputs
     [OutputType]
     public sealed class GetRealmSmtpServerResult
     {
+        public readonly bool AllowUtf8;
         public readonly ImmutableArray<Outputs.GetRealmSmtpServerAuthResult> Auths;
         public readonly string EnvelopeFrom;
         public readonly string From;
@@ -27,6 +28,8 @@ namespace Pulumi.Keycloak.Outputs
 
         [OutputConstructor]
         private GetRealmSmtpServerResult(
+            bool allowUtf8,
+
             ImmutableArray<Outputs.GetRealmSmtpServerAuthResult> auths,
 
             string envelopeFrom,
@@ -49,6 +52,7 @@ namespace Pulumi.Keycloak.Outputs
 
             ImmutableArray<Outputs.GetRealmSmtpServerTokenAuthResult> tokenAuths)
         {
+            AllowUtf8 = allowUtf8;
             Auths = auths;
             EnvelopeFrom = envelopeFrom;
             From = from;

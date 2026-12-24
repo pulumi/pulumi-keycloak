@@ -287,11 +287,13 @@ class GetRealmResult:
 
     @_builtins.property
     @pulumi.getter(name="defaultDefaultClientScopes")
+    @_utilities.deprecated("""Use the data source `ClientScopeAssignments` instead.""")
     def default_default_client_scopes(self) -> Sequence[_builtins.str]:
         return pulumi.get(self, "default_default_client_scopes")
 
     @_builtins.property
     @pulumi.getter(name="defaultOptionalClientScopes")
+    @_utilities.deprecated("""Use the data source `ClientScopeAssignments` instead.""")
     def default_optional_client_scopes(self) -> Sequence[_builtins.str]:
         return pulumi.get(self, "default_optional_client_scopes")
 

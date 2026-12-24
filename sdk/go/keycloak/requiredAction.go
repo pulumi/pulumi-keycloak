@@ -93,7 +93,7 @@ type RequiredAction struct {
 	Enabled pulumi.BoolPtrOutput `pulumi:"enabled"`
 	// The name of the required action to use in the UI.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+	// An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
 	Priority pulumi.IntOutput `pulumi:"priority"`
 	// The realm the required action exists in.
 	RealmId pulumi.StringOutput `pulumi:"realmId"`
@@ -144,7 +144,7 @@ type requiredActionState struct {
 	Enabled *bool `pulumi:"enabled"`
 	// The name of the required action to use in the UI.
 	Name *string `pulumi:"name"`
-	// An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+	// An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
 	Priority *int `pulumi:"priority"`
 	// The realm the required action exists in.
 	RealmId *string `pulumi:"realmId"`
@@ -163,7 +163,7 @@ type RequiredActionState struct {
 	Enabled pulumi.BoolPtrInput
 	// The name of the required action to use in the UI.
 	Name pulumi.StringPtrInput
-	// An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+	// An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
 	Priority pulumi.IntPtrInput
 	// The realm the required action exists in.
 	RealmId pulumi.StringPtrInput
@@ -192,7 +192,7 @@ type requiredActionArgs struct {
 	Enabled *bool `pulumi:"enabled"`
 	// The name of the required action to use in the UI.
 	Name *string `pulumi:"name"`
-	// An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+	// An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
 	Priority *int `pulumi:"priority"`
 	// The realm the required action exists in.
 	RealmId *string `pulumi:"realmId"`
@@ -212,7 +212,7 @@ type RequiredActionArgs struct {
 	Enabled pulumi.BoolPtrInput
 	// The name of the required action to use in the UI.
 	Name pulumi.StringPtrInput
-	// An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+	// An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
 	Priority pulumi.IntPtrInput
 	// The realm the required action exists in.
 	RealmId pulumi.StringPtrInput
@@ -332,7 +332,7 @@ func (o RequiredActionOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *RequiredAction) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+// An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
 func (o RequiredActionOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v *RequiredAction) pulumi.IntOutput { return v.Priority }).(pulumi.IntOutput)
 }

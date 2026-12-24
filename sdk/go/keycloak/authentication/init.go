@@ -27,6 +27,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Execution{}
 	case "keycloak:authentication/executionConfig:ExecutionConfig":
 		r = &ExecutionConfig{}
+	case "keycloak:authentication/executionRequirement:ExecutionRequirement":
+		r = &ExecutionRequirement{}
 	case "keycloak:authentication/flow:Flow":
 		r = &Flow{}
 	case "keycloak:authentication/subflow:Subflow":
@@ -57,6 +59,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"keycloak",
 		"authentication/executionConfig",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"keycloak",
+		"authentication/executionRequirement",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

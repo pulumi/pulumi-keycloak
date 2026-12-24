@@ -12,6 +12,9 @@ namespace Pulumi.Keycloak.Inputs
 
     public sealed class GetRealmSmtpServerArgs : global::Pulumi.InvokeArgs
     {
+        [Input("allowUtf8", required: true)]
+        public bool AllowUtf8 { get; set; }
+
         [Input("auths", required: true)]
         private List<Inputs.GetRealmSmtpServerAuthArgs>? _auths;
         public List<Inputs.GetRealmSmtpServerAuthArgs> Auths

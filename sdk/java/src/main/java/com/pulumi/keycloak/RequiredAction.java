@@ -166,14 +166,14 @@ public class RequiredAction extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+     * An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
      * 
      */
     @Export(name="priority", refs={Integer.class}, tree="[0]")
     private Output<Integer> priority;
 
     /**
-     * @return An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+     * @return An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
      * 
      */
     public Output<Integer> priority() {

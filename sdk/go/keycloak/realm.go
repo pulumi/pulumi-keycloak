@@ -175,8 +175,8 @@ import (
 //
 // ## Default Client Scopes
 //
-// - `defaultDefaultClientScopes` - (Optional) A list of default `default client scopes` to be used for client definitions. Defaults to `[]` or keycloak's built-in default `default client-scopes`. Alternatively, manage both assignment sets with `ClientScopeAssignments` and omit both scope-assignment fields from this realm resource.
-// - `defaultOptionalClientScopes` - (Optional) A list of default `optional client scopes` to be used for client definitions. Defaults to `[]` or keycloak's built-in default `optional client-scopes`. Do not configure this field or `defaultDefaultClientScopes` alongside a realm-level `ClientScopeAssignments` resource; they manage the same assignments and will conflict.
+// - `defaultDefaultClientScopes` - (Optional) **Deprecated** A list of default `default client scopes` to be used for client definitions. Defaults to `[]` or keycloak's built-in default `default client-scopes`. Use `ClientScopeAssignments` instead.
+// - `defaultOptionalClientScopes` - (Optional) **Deprecated** A list of default `optional client scopes` to be used for client definitions. Defaults to `[]` or keycloak's built-in default `optional client-scopes`. Use `ClientScopeAssignments` instead. Do not configure this field or `defaultDefaultClientScopes` alongside a realm-level `ClientScopeAssignments` resource; they manage the same assignments and will conflict.
 //
 // ## Import
 //
@@ -205,10 +205,12 @@ type Realm struct {
 	// Which flow should be used for BrowserFlow
 	BrowserFlow pulumi.StringOutput `pulumi:"browserFlow"`
 	// Which flow should be used for ClientAuthenticationFlow
-	ClientAuthenticationFlow    pulumi.StringOutput      `pulumi:"clientAuthenticationFlow"`
-	ClientSessionIdleTimeout    pulumi.StringOutput      `pulumi:"clientSessionIdleTimeout"`
-	ClientSessionMaxLifespan    pulumi.StringOutput      `pulumi:"clientSessionMaxLifespan"`
-	DefaultDefaultClientScopes  pulumi.StringArrayOutput `pulumi:"defaultDefaultClientScopes"`
+	ClientAuthenticationFlow pulumi.StringOutput `pulumi:"clientAuthenticationFlow"`
+	ClientSessionIdleTimeout pulumi.StringOutput `pulumi:"clientSessionIdleTimeout"`
+	ClientSessionMaxLifespan pulumi.StringOutput `pulumi:"clientSessionMaxLifespan"`
+	// Deprecated: Use the resource `ClientScopeAssignments` instead.
+	DefaultDefaultClientScopes pulumi.StringArrayOutput `pulumi:"defaultDefaultClientScopes"`
+	// Deprecated: Use the resource `ClientScopeAssignments` instead.
 	DefaultOptionalClientScopes pulumi.StringArrayOutput `pulumi:"defaultOptionalClientScopes"`
 	DefaultSignatureAlgorithm   pulumi.StringPtrOutput   `pulumi:"defaultSignatureAlgorithm"`
 	// Which flow should be used for DirectGrantFlow
@@ -315,10 +317,12 @@ type realmState struct {
 	// Which flow should be used for BrowserFlow
 	BrowserFlow *string `pulumi:"browserFlow"`
 	// Which flow should be used for ClientAuthenticationFlow
-	ClientAuthenticationFlow    *string  `pulumi:"clientAuthenticationFlow"`
-	ClientSessionIdleTimeout    *string  `pulumi:"clientSessionIdleTimeout"`
-	ClientSessionMaxLifespan    *string  `pulumi:"clientSessionMaxLifespan"`
-	DefaultDefaultClientScopes  []string `pulumi:"defaultDefaultClientScopes"`
+	ClientAuthenticationFlow *string `pulumi:"clientAuthenticationFlow"`
+	ClientSessionIdleTimeout *string `pulumi:"clientSessionIdleTimeout"`
+	ClientSessionMaxLifespan *string `pulumi:"clientSessionMaxLifespan"`
+	// Deprecated: Use the resource `ClientScopeAssignments` instead.
+	DefaultDefaultClientScopes []string `pulumi:"defaultDefaultClientScopes"`
+	// Deprecated: Use the resource `ClientScopeAssignments` instead.
 	DefaultOptionalClientScopes []string `pulumi:"defaultOptionalClientScopes"`
 	DefaultSignatureAlgorithm   *string  `pulumi:"defaultSignatureAlgorithm"`
 	// Which flow should be used for DirectGrantFlow
@@ -396,10 +400,12 @@ type RealmState struct {
 	// Which flow should be used for BrowserFlow
 	BrowserFlow pulumi.StringPtrInput
 	// Which flow should be used for ClientAuthenticationFlow
-	ClientAuthenticationFlow    pulumi.StringPtrInput
-	ClientSessionIdleTimeout    pulumi.StringPtrInput
-	ClientSessionMaxLifespan    pulumi.StringPtrInput
-	DefaultDefaultClientScopes  pulumi.StringArrayInput
+	ClientAuthenticationFlow pulumi.StringPtrInput
+	ClientSessionIdleTimeout pulumi.StringPtrInput
+	ClientSessionMaxLifespan pulumi.StringPtrInput
+	// Deprecated: Use the resource `ClientScopeAssignments` instead.
+	DefaultDefaultClientScopes pulumi.StringArrayInput
+	// Deprecated: Use the resource `ClientScopeAssignments` instead.
 	DefaultOptionalClientScopes pulumi.StringArrayInput
 	DefaultSignatureAlgorithm   pulumi.StringPtrInput
 	// Which flow should be used for DirectGrantFlow
@@ -487,10 +493,12 @@ type realmArgs struct {
 	// Which flow should be used for BrowserFlow
 	BrowserFlow *string `pulumi:"browserFlow"`
 	// Which flow should be used for ClientAuthenticationFlow
-	ClientAuthenticationFlow    *string  `pulumi:"clientAuthenticationFlow"`
-	ClientSessionIdleTimeout    *string  `pulumi:"clientSessionIdleTimeout"`
-	ClientSessionMaxLifespan    *string  `pulumi:"clientSessionMaxLifespan"`
-	DefaultDefaultClientScopes  []string `pulumi:"defaultDefaultClientScopes"`
+	ClientAuthenticationFlow *string `pulumi:"clientAuthenticationFlow"`
+	ClientSessionIdleTimeout *string `pulumi:"clientSessionIdleTimeout"`
+	ClientSessionMaxLifespan *string `pulumi:"clientSessionMaxLifespan"`
+	// Deprecated: Use the resource `ClientScopeAssignments` instead.
+	DefaultDefaultClientScopes []string `pulumi:"defaultDefaultClientScopes"`
+	// Deprecated: Use the resource `ClientScopeAssignments` instead.
 	DefaultOptionalClientScopes []string `pulumi:"defaultOptionalClientScopes"`
 	DefaultSignatureAlgorithm   *string  `pulumi:"defaultSignatureAlgorithm"`
 	// Which flow should be used for DirectGrantFlow
@@ -569,10 +577,12 @@ type RealmArgs struct {
 	// Which flow should be used for BrowserFlow
 	BrowserFlow pulumi.StringPtrInput
 	// Which flow should be used for ClientAuthenticationFlow
-	ClientAuthenticationFlow    pulumi.StringPtrInput
-	ClientSessionIdleTimeout    pulumi.StringPtrInput
-	ClientSessionMaxLifespan    pulumi.StringPtrInput
-	DefaultDefaultClientScopes  pulumi.StringArrayInput
+	ClientAuthenticationFlow pulumi.StringPtrInput
+	ClientSessionIdleTimeout pulumi.StringPtrInput
+	ClientSessionMaxLifespan pulumi.StringPtrInput
+	// Deprecated: Use the resource `ClientScopeAssignments` instead.
+	DefaultDefaultClientScopes pulumi.StringArrayInput
+	// Deprecated: Use the resource `ClientScopeAssignments` instead.
 	DefaultOptionalClientScopes pulumi.StringArrayInput
 	DefaultSignatureAlgorithm   pulumi.StringPtrInput
 	// Which flow should be used for DirectGrantFlow
@@ -784,10 +794,12 @@ func (o RealmOutput) ClientSessionMaxLifespan() pulumi.StringOutput {
 	return o.ApplyT(func(v *Realm) pulumi.StringOutput { return v.ClientSessionMaxLifespan }).(pulumi.StringOutput)
 }
 
+// Deprecated: Use the resource `ClientScopeAssignments` instead.
 func (o RealmOutput) DefaultDefaultClientScopes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Realm) pulumi.StringArrayOutput { return v.DefaultDefaultClientScopes }).(pulumi.StringArrayOutput)
 }
 
+// Deprecated: Use the resource `ClientScopeAssignments` instead.
 func (o RealmOutput) DefaultOptionalClientScopes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Realm) pulumi.StringArrayOutput { return v.DefaultOptionalClientScopes }).(pulumi.StringArrayOutput)
 }
