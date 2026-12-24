@@ -113,8 +113,8 @@ def get_authentication_flow(alias: Optional[_builtins.str] = None,
         realm_id=pulumi.get(__ret__, 'realm_id'),
         realm_internal_id=pulumi.get(__ret__, 'realm_internal_id'))
 def get_authentication_flow_output(alias: pulumi.Input[Optional[_builtins.str]] = None,
-                                   realm_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   realm_internal_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   realm_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   realm_internal_id: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAuthenticationFlowResult]:
     """
     This data source can be used to fetch the ID of an authentication flow within Keycloak.

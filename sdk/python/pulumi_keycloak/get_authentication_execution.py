@@ -141,8 +141,8 @@ def get_authentication_execution(parent_flow_alias: Optional[_builtins.str] = No
         realm_internal_id=pulumi.get(__ret__, 'realm_internal_id'))
 def get_authentication_execution_output(parent_flow_alias: pulumi.Input[Optional[_builtins.str]] = None,
                                         provider_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                        realm_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        realm_internal_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                        realm_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                        realm_internal_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAuthenticationExecutionResult]:
     """
     This data source can be used to fetch the ID of an authentication execution within Keycloak.

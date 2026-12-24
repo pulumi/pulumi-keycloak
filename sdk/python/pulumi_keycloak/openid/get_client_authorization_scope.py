@@ -233,8 +233,8 @@ def get_client_authorization_scope(name: Optional[_builtins.str] = None,
         realm_internal_id=pulumi.get(__ret__, 'realm_internal_id'),
         resource_server_id=pulumi.get(__ret__, 'resource_server_id'))
 def get_client_authorization_scope_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                          realm_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          realm_internal_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                          realm_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                          realm_internal_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           resource_server_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClientAuthorizationScopeResult]:
     """

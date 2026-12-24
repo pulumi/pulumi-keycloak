@@ -126,9 +126,9 @@ def get_client_scope_assignments(client_id: Optional[_builtins.str] = None,
         optional_scopes=pulumi.get(__ret__, 'optional_scopes'),
         realm_id=pulumi.get(__ret__, 'realm_id'),
         realm_internal_id=pulumi.get(__ret__, 'realm_internal_id'))
-def get_client_scope_assignments_output(client_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        realm_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        realm_internal_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_client_scope_assignments_output(client_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                        realm_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                        realm_internal_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClientScopeAssignmentsResult]:
     """
     Use this data source to get the default and optional client-scope assignments of a realm or of a client. Omit
