@@ -95,14 +95,14 @@ public final class RequiredActionArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+     * An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
      * 
      */
     @Import(name="priority")
     private @Nullable Output<Integer> priority;
 
     /**
-     * @return An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+     * @return An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
      * 
      */
     public Optional<Output<Integer>> priority() {
@@ -276,7 +276,7 @@ public final class RequiredActionArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param priority An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+         * @param priority An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
          * 
          * @return builder
          * 
@@ -287,7 +287,7 @@ public final class RequiredActionArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param priority An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+         * @param priority An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
          * 
          * @return builder
          * 

@@ -10,6 +10,9 @@ import * as utilities from "../utilities";
  * An authentication execution is an action that the user or service may or may not take when authenticating through an authentication
  * flow.
  *
+ * This resource always creates a new execution. To change the requirement of one that already exists, for example in a built-in flow, use
+ * `keycloak.authentication.ExecutionRequirement`.
+ *
  * > Following limitation affects Keycloak < 25:  Due to limitations in the Keycloak API, the ordering of authentication executions within a flow must be specified using `dependsOn`. Authentication executions that are created first will appear first within the flow.
  *
  * ## Example Usage

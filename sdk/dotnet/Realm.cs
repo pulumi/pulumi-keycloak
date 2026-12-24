@@ -167,8 +167,8 @@ namespace Pulumi.Keycloak
     /// 
     /// ## Default Client Scopes
     /// 
-    /// - `DefaultDefaultClientScopes` - (Optional) A list of default `default client scopes` to be used for client definitions. Defaults to `[]` or keycloak's built-in default `default client-scopes`. Alternatively, manage both assignment sets with `keycloak.ClientScopeAssignments` and omit both scope-assignment fields from this realm resource.
-    /// - `DefaultOptionalClientScopes` - (Optional) A list of default `optional client scopes` to be used for client definitions. Defaults to `[]` or keycloak's built-in default `optional client-scopes`. Do not configure this field or `DefaultDefaultClientScopes` alongside a realm-level `keycloak.ClientScopeAssignments` resource; they manage the same assignments and will conflict.
+    /// - `DefaultDefaultClientScopes` - (Optional) **Deprecated** A list of default `default client scopes` to be used for client definitions. Defaults to `[]` or keycloak's built-in default `default client-scopes`. Use `keycloak.ClientScopeAssignments` instead.
+    /// - `DefaultOptionalClientScopes` - (Optional) **Deprecated** A list of default `optional client scopes` to be used for client definitions. Defaults to `[]` or keycloak's built-in default `optional client-scopes`. Use `keycloak.ClientScopeAssignments` instead. Do not configure this field or `DefaultDefaultClientScopes` alongside a realm-level `keycloak.ClientScopeAssignments` resource; they manage the same assignments and will conflict.
     /// 
     /// ## Import
     /// 
@@ -238,9 +238,11 @@ namespace Pulumi.Keycloak
         public Output<string> ClientSessionMaxLifespan { get; private set; } = null!;
 
         [Output("defaultDefaultClientScopes")]
+        [Obsolete(@"Use the resource `keycloak.ClientScopeAssignments` instead.")]
         public Output<ImmutableArray<string>> DefaultDefaultClientScopes { get; private set; } = null!;
 
         [Output("defaultOptionalClientScopes")]
+        [Obsolete(@"Use the resource `keycloak.ClientScopeAssignments` instead.")]
         public Output<ImmutableArray<string>> DefaultOptionalClientScopes { get; private set; } = null!;
 
         [Output("defaultSignatureAlgorithm")]
@@ -525,6 +527,7 @@ namespace Pulumi.Keycloak
 
         [Input("defaultDefaultClientScopes")]
         private InputList<string>? _defaultDefaultClientScopes;
+        [Obsolete(@"Use the resource `keycloak.ClientScopeAssignments` instead.")]
         public InputList<string> DefaultDefaultClientScopes
         {
             get => _defaultDefaultClientScopes ?? (_defaultDefaultClientScopes = new InputList<string>());
@@ -533,6 +536,7 @@ namespace Pulumi.Keycloak
 
         [Input("defaultOptionalClientScopes")]
         private InputList<string>? _defaultOptionalClientScopes;
+        [Obsolete(@"Use the resource `keycloak.ClientScopeAssignments` instead.")]
         public InputList<string> DefaultOptionalClientScopes
         {
             get => _defaultOptionalClientScopes ?? (_defaultOptionalClientScopes = new InputList<string>());
@@ -783,6 +787,7 @@ namespace Pulumi.Keycloak
 
         [Input("defaultDefaultClientScopes")]
         private InputList<string>? _defaultDefaultClientScopes;
+        [Obsolete(@"Use the resource `keycloak.ClientScopeAssignments` instead.")]
         public InputList<string> DefaultDefaultClientScopes
         {
             get => _defaultDefaultClientScopes ?? (_defaultDefaultClientScopes = new InputList<string>());
@@ -791,6 +796,7 @@ namespace Pulumi.Keycloak
 
         [Input("defaultOptionalClientScopes")]
         private InputList<string>? _defaultOptionalClientScopes;
+        [Obsolete(@"Use the resource `keycloak.ClientScopeAssignments` instead.")]
         public InputList<string> DefaultOptionalClientScopes
         {
             get => _defaultOptionalClientScopes ?? (_defaultOptionalClientScopes = new InputList<string>());

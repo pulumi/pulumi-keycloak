@@ -13,6 +13,10 @@ import * as utilities from "../utilities";
  *
  * For example, it will obtain automatically the primary email from the logged in account.
  *
+ * > **NOTICE:** This resource supports write-only arguments
+ * for the client secret through `clientSecretWo` and `clientSecretWoVersion`, so the secret is not stored in plan
+ * and state files. They require Terraform 1.11 or later and cannot be used together with `clientSecret`.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -113,9 +117,18 @@ export class GithubIdentityProvider extends pulumi.CustomResource {
      */
     declare public readonly clientId: pulumi.Output<string>;
     /**
-     * The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+     * The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `clientSecretWo` and `clientSecretWoVersion`.
      */
-    declare public readonly clientSecret: pulumi.Output<string>;
+    declare public readonly clientSecret: pulumi.Output<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `clientSecretWoVersion`.
+     */
+    declare public readonly clientSecretWo: pulumi.Output<string | undefined>;
+    /**
+     * The version of `clientSecretWo`. Keycloak only receives `clientSecretWo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `clientSecretWo`.
+     */
+    declare public readonly clientSecretWoVersion: pulumi.Output<string | undefined>;
     /**
      * The scopes to be sent when asking for authorization. It can be a space-separated list of scopes. Defaults to `user:email`.
      */
@@ -212,6 +225,8 @@ export class GithubIdentityProvider extends pulumi.CustomResource {
             resourceInputs["baseUrl"] = state?.baseUrl;
             resourceInputs["clientId"] = state?.clientId;
             resourceInputs["clientSecret"] = state?.clientSecret;
+            resourceInputs["clientSecretWo"] = state?.clientSecretWo;
+            resourceInputs["clientSecretWoVersion"] = state?.clientSecretWoVersion;
             resourceInputs["defaultScopes"] = state?.defaultScopes;
             resourceInputs["displayName"] = state?.displayName;
             resourceInputs["enabled"] = state?.enabled;
@@ -237,9 +252,6 @@ export class GithubIdentityProvider extends pulumi.CustomResource {
             if (args?.clientId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'clientId'");
             }
-            if (args?.clientSecret === undefined && !opts.urn) {
-                throw new Error("Missing required property 'clientSecret'");
-            }
             resourceInputs["addReadTokenRoleOnCreate"] = args?.addReadTokenRoleOnCreate;
             resourceInputs["alias"] = args?.alias;
             resourceInputs["allowAdminRoleMapping"] = args?.allowAdminRoleMapping;
@@ -248,6 +260,8 @@ export class GithubIdentityProvider extends pulumi.CustomResource {
             resourceInputs["baseUrl"] = args?.baseUrl;
             resourceInputs["clientId"] = args?.clientId;
             resourceInputs["clientSecret"] = args?.clientSecret ? pulumi.secret(args.clientSecret) : undefined;
+            resourceInputs["clientSecretWo"] = args?.clientSecretWo ? pulumi.secret(args.clientSecretWo) : undefined;
+            resourceInputs["clientSecretWoVersion"] = args?.clientSecretWoVersion;
             resourceInputs["defaultScopes"] = args?.defaultScopes;
             resourceInputs["displayName"] = args?.displayName;
             resourceInputs["enabled"] = args?.enabled;
@@ -270,7 +284,7 @@ export class GithubIdentityProvider extends pulumi.CustomResource {
             resourceInputs["internalId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["clientSecret"] };
+        const secretOpts = { additionalSecretOutputs: ["clientSecret", "clientSecretWo"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(GithubIdentityProvider.__pulumiType, name, resourceInputs, opts);
     }
@@ -309,9 +323,18 @@ export interface GithubIdentityProviderState {
      */
     clientId?: pulumi.Input<string | undefined>;
     /**
-     * The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+     * The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `clientSecretWo` and `clientSecretWoVersion`.
      */
     clientSecret?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `clientSecretWoVersion`.
+     */
+    clientSecretWo?: pulumi.Input<string | undefined>;
+    /**
+     * The version of `clientSecretWo`. Keycloak only receives `clientSecretWo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `clientSecretWo`.
+     */
+    clientSecretWoVersion?: pulumi.Input<string | undefined>;
     /**
      * The scopes to be sent when asking for authorization. It can be a space-separated list of scopes. Defaults to `user:email`.
      */
@@ -421,9 +444,18 @@ export interface GithubIdentityProviderArgs {
      */
     clientId: pulumi.Input<string>;
     /**
-     * The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+     * The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `clientSecretWo` and `clientSecretWoVersion`.
      */
-    clientSecret: pulumi.Input<string>;
+    clientSecret?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `clientSecretWoVersion`.
+     */
+    clientSecretWo?: pulumi.Input<string | undefined>;
+    /**
+     * The version of `clientSecretWo`. Keycloak only receives `clientSecretWo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `clientSecretWo`.
+     */
+    clientSecretWoVersion?: pulumi.Input<string | undefined>;
     /**
      * The scopes to be sent when asking for authorization. It can be a space-separated list of scopes. Defaults to `user:email`.
      */

@@ -7111,6 +7111,7 @@ func (o GetRealmSecurityDefenseHeaderArrayOutput) Index(i pulumi.IntInput) GetRe
 }
 
 type GetRealmSmtpServer struct {
+	AllowUtf8          bool                          `pulumi:"allowUtf8"`
 	Auths              []GetRealmSmtpServerAuth      `pulumi:"auths"`
 	EnvelopeFrom       string                        `pulumi:"envelopeFrom"`
 	From               string                        `pulumi:"from"`
@@ -7136,6 +7137,7 @@ type GetRealmSmtpServerInput interface {
 }
 
 type GetRealmSmtpServerArgs struct {
+	AllowUtf8          pulumi.BoolInput                      `pulumi:"allowUtf8"`
 	Auths              GetRealmSmtpServerAuthArrayInput      `pulumi:"auths"`
 	EnvelopeFrom       pulumi.StringInput                    `pulumi:"envelopeFrom"`
 	From               pulumi.StringInput                    `pulumi:"from"`
@@ -7198,6 +7200,10 @@ func (o GetRealmSmtpServerOutput) ToGetRealmSmtpServerOutput() GetRealmSmtpServe
 
 func (o GetRealmSmtpServerOutput) ToGetRealmSmtpServerOutputWithContext(ctx context.Context) GetRealmSmtpServerOutput {
 	return o
+}
+
+func (o GetRealmSmtpServerOutput) AllowUtf8() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetRealmSmtpServer) bool { return v.AllowUtf8 }).(pulumi.BoolOutput)
 }
 
 func (o GetRealmSmtpServerOutput) Auths() GetRealmSmtpServerAuthArrayOutput {

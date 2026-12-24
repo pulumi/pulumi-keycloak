@@ -35,7 +35,7 @@ class RequiredActionArgs:
         :param pulumi.Input[_builtins.bool] default_action: When `true`, the required action is set as the default action for new users. Defaults to `false`.
         :param pulumi.Input[_builtins.bool] enabled: When `false`, the required action is not enabled for new users. Defaults to `false`.
         :param pulumi.Input[_builtins.str] name: The name of the required action to use in the UI.
-        :param pulumi.Input[_builtins.int] priority: An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+        :param pulumi.Input[_builtins.int] priority: An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
         :param pulumi.Input[_builtins.str] realm_id: The realm the required action exists in.
         :param pulumi.Input[_builtins.str] realm_internal_id: The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.
         """
@@ -119,7 +119,7 @@ class RequiredActionArgs:
     @pulumi.getter
     def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+        An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
         """
         return pulumi.get(self, "priority")
 
@@ -171,7 +171,7 @@ class _RequiredActionState:
         :param pulumi.Input[_builtins.bool] default_action: When `true`, the required action is set as the default action for new users. Defaults to `false`.
         :param pulumi.Input[_builtins.bool] enabled: When `false`, the required action is not enabled for new users. Defaults to `false`.
         :param pulumi.Input[_builtins.str] name: The name of the required action to use in the UI.
-        :param pulumi.Input[_builtins.int] priority: An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+        :param pulumi.Input[_builtins.int] priority: An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
         :param pulumi.Input[_builtins.str] realm_id: The realm the required action exists in.
         :param pulumi.Input[_builtins.str] realm_internal_id: The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.
         """
@@ -256,7 +256,7 @@ class _RequiredActionState:
     @pulumi.getter
     def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+        An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
         """
         return pulumi.get(self, "priority")
 
@@ -362,7 +362,7 @@ class RequiredAction(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] default_action: When `true`, the required action is set as the default action for new users. Defaults to `false`.
         :param pulumi.Input[_builtins.bool] enabled: When `false`, the required action is not enabled for new users. Defaults to `false`.
         :param pulumi.Input[_builtins.str] name: The name of the required action to use in the UI.
-        :param pulumi.Input[_builtins.int] priority: An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+        :param pulumi.Input[_builtins.int] priority: An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
         :param pulumi.Input[_builtins.str] realm_id: The realm the required action exists in.
         :param pulumi.Input[_builtins.str] realm_internal_id: The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.
         """
@@ -495,7 +495,7 @@ class RequiredAction(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] default_action: When `true`, the required action is set as the default action for new users. Defaults to `false`.
         :param pulumi.Input[_builtins.bool] enabled: When `false`, the required action is not enabled for new users. Defaults to `false`.
         :param pulumi.Input[_builtins.str] name: The name of the required action to use in the UI.
-        :param pulumi.Input[_builtins.int] priority: An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+        :param pulumi.Input[_builtins.int] priority: An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
         :param pulumi.Input[_builtins.str] realm_id: The realm the required action exists in.
         :param pulumi.Input[_builtins.str] realm_internal_id: The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.
         """
@@ -579,7 +579,7 @@ class RequiredAction(pulumi.CustomResource):
     @pulumi.getter
     def priority(self) -> pulumi.Output[_builtins.int]:
         """
-        An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+        An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
         """
         return pulumi.get(self, "priority")
 

@@ -52,7 +52,7 @@ namespace Pulumi.Keycloak.Authentication
     /// ### Copying a built-in flow, then restructuring it
     /// 
     /// Built-in flows (such as `Browser`, `direct grant`, `Registration`, `first broker login`, `Clients`, and `docker auth`) can have
-    /// the `Requirement` of their *existing* executions configured freely (that part already works against the built-in flow itself),
+    /// the `Requirement` of their *existing* executions configured freely (see `keycloak.authentication.ExecutionRequirement`),
     /// but Keycloak rejects any attempt to restructure them - adding a new execution, removing one, or adding a subflow all fail with
     /// errors like `It is illegal to add execution to a built in flow`. Copying the flow with `CopyFrom` removes that restriction:
     /// the copy includes all of the source flow's executions and subflows, and - unlike the original - is not built-in, so executions

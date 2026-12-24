@@ -206,8 +206,8 @@ import javax.annotation.Nullable;
  * 
  * ## Default Client Scopes
  * 
- * - `defaultDefaultClientScopes` - (Optional) A list of default `default client scopes` to be used for client definitions. Defaults to `[]` or keycloak&#39;s built-in default `default client-scopes`. Alternatively, manage both assignment sets with `keycloak.ClientScopeAssignments` and omit both scope-assignment fields from this realm resource.
- * - `defaultOptionalClientScopes` - (Optional) A list of default `optional client scopes` to be used for client definitions. Defaults to `[]` or keycloak&#39;s built-in default `optional client-scopes`. Do not configure this field or `defaultDefaultClientScopes` alongside a realm-level `keycloak.ClientScopeAssignments` resource; they manage the same assignments and will conflict.
+ * - `defaultDefaultClientScopes` - (Optional) **Deprecated** A list of default `default client scopes` to be used for client definitions. Defaults to `[]` or keycloak&#39;s built-in default `default client-scopes`. Use `keycloak.ClientScopeAssignments` instead.
+ * - `defaultOptionalClientScopes` - (Optional) **Deprecated** A list of default `optional client scopes` to be used for client definitions. Defaults to `[]` or keycloak&#39;s built-in default `optional client-scopes`. Use `keycloak.ClientScopeAssignments` instead. Do not configure this field or `defaultDefaultClientScopes` alongside a realm-level `keycloak.ClientScopeAssignments` resource; they manage the same assignments and will conflict.
  * 
  * ## Import
  * 
@@ -336,12 +336,22 @@ public class Realm extends com.pulumi.resources.CustomResource {
     public Output<String> clientSessionMaxLifespan() {
         return this.clientSessionMaxLifespan;
     }
+    /**
+     * @deprecated Use the resource `keycloak.ClientScopeAssignments` instead.
+     * 
+     */
+    @Deprecated
     @Export(name="defaultDefaultClientScopes", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> defaultDefaultClientScopes;
 
     public Output<Optional<List<String>>> defaultDefaultClientScopes() {
         return Codegen.optional(this.defaultDefaultClientScopes);
     }
+    /**
+     * @deprecated Use the resource `keycloak.ClientScopeAssignments` instead.
+     * 
+     */
+    @Deprecated
     @Export(name="defaultOptionalClientScopes", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> defaultOptionalClientScopes;
 

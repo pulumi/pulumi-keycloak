@@ -80,6 +80,11 @@ export const getClientDescriptionConverter: typeof import("./getClientDescriptio
 export const getClientDescriptionConverterOutput: typeof import("./getClientDescriptionConverter").getClientDescriptionConverterOutput = null as any;
 utilities.lazyLoad(exports, ["getClientDescriptionConverter","getClientDescriptionConverterOutput"], () => require("./getClientDescriptionConverter"));
 
+export { GetClientScopeAssignmentsArgs, GetClientScopeAssignmentsResult, GetClientScopeAssignmentsOutputArgs } from "./getClientScopeAssignments";
+export const getClientScopeAssignments: typeof import("./getClientScopeAssignments").getClientScopeAssignments = null as any;
+export const getClientScopeAssignmentsOutput: typeof import("./getClientScopeAssignments").getClientScopeAssignmentsOutput = null as any;
+utilities.lazyLoad(exports, ["getClientScopeAssignments","getClientScopeAssignmentsOutput"], () => require("./getClientScopeAssignments"));
+
 export { GetGenericProtocolMapperArgs, GetGenericProtocolMapperResult, GetGenericProtocolMapperOutputArgs } from "./getGenericProtocolMapper";
 export const getGenericProtocolMapper: typeof import("./getGenericProtocolMapper").getGenericProtocolMapper = null as any;
 export const getGenericProtocolMapperOutput: typeof import("./getGenericProtocolMapper").getGenericProtocolMapperOutput = null as any;

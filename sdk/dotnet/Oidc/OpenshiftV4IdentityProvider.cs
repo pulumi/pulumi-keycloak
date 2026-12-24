@@ -16,6 +16,10 @@ namespace Pulumi.Keycloak.Oidc
     /// 
     /// The OpenShift v4 variant is specialized for OpenShift 4 / OKD clusters. It automatically derives the OAuth authorization, token, and user info endpoints from the provided base URL.
     /// 
+    /// &gt; **NOTICE:** This resource supports write-only arguments
+    /// for the client secret through `ClientSecretWo` and `ClientSecretWoVersion`, so the secret is not stored in plan
+    /// and state files. They require Terraform 1.11 or later and cannot be used together with `ClientSecret`.
+    /// 
     /// ## Example Usage
     /// 
     /// ```csharp
@@ -100,10 +104,23 @@ namespace Pulumi.Keycloak.Oidc
         public Output<string> ClientId { get; private set; } = null!;
 
         /// <summary>
-        /// The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+        /// The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `ClientSecretWo` and `ClientSecretWoVersion`.
         /// </summary>
         [Output("clientSecret")]
-        public Output<string> ClientSecret { get; private set; } = null!;
+        public Output<string?> ClientSecret { get; private set; } = null!;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `ClientSecretWoVersion`.
+        /// </summary>
+        [Output("clientSecretWo")]
+        public Output<string?> ClientSecretWo { get; private set; } = null!;
+
+        /// <summary>
+        /// The version of `ClientSecretWo`. Keycloak only receives `ClientSecretWo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `ClientSecretWo`.
+        /// </summary>
+        [Output("clientSecretWoVersion")]
+        public Output<string?> ClientSecretWoVersion { get; private set; } = null!;
 
         /// <summary>
         /// The scopes to be sent when asking for authorization. Defaults to `user:full`.
@@ -239,6 +256,7 @@ namespace Pulumi.Keycloak.Oidc
                 AdditionalSecretOutputs =
                 {
                     "clientSecret",
+                    "clientSecretWo",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -299,11 +317,11 @@ namespace Pulumi.Keycloak.Oidc
         [Input("clientId", required: true)]
         public Input<string> ClientId { get; set; } = null!;
 
-        [Input("clientSecret", required: true)]
+        [Input("clientSecret")]
         private Input<string>? _clientSecret;
 
         /// <summary>
-        /// The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+        /// The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `ClientSecretWo` and `ClientSecretWoVersion`.
         /// </summary>
         public Input<string>? ClientSecret
         {
@@ -314,6 +332,29 @@ namespace Pulumi.Keycloak.Oidc
                 _clientSecret = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("clientSecretWo")]
+        private Input<string>? _clientSecretWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `ClientSecretWoVersion`.
+        /// </summary>
+        public Input<string>? ClientSecretWo
+        {
+            get => _clientSecretWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _clientSecretWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The version of `ClientSecretWo`. Keycloak only receives `ClientSecretWo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `ClientSecretWo`.
+        /// </summary>
+        [Input("clientSecretWoVersion")]
+        public Input<string>? ClientSecretWoVersion { get; set; }
 
         /// <summary>
         /// The scopes to be sent when asking for authorization. Defaults to `user:full`.
@@ -471,7 +512,7 @@ namespace Pulumi.Keycloak.Oidc
         private Input<string>? _clientSecret;
 
         /// <summary>
-        /// The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format.
+        /// The client or client secret registered within the identity provider. This field is able to obtain its value from vault, use $${vault.ID} format. Required without `ClientSecretWo` and `ClientSecretWoVersion`.
         /// </summary>
         public Input<string>? ClientSecret
         {
@@ -482,6 +523,29 @@ namespace Pulumi.Keycloak.Oidc
                 _clientSecret = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("clientSecretWo")]
+        private Input<string>? _clientSecretWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The client secret as a write-only argument. Terraform does not store it in plan or state files. Required with `ClientSecretWoVersion`.
+        /// </summary>
+        public Input<string>? ClientSecretWo
+        {
+            get => _clientSecretWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _clientSecretWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The version of `ClientSecretWo`. Keycloak only receives `ClientSecretWo` when the resource is created and when this value changes, so change it to rotate the secret. The value is stored in state. Required with `ClientSecretWo`.
+        /// </summary>
+        [Input("clientSecretWoVersion")]
+        public Input<string>? ClientSecretWoVersion { get; set; }
 
         /// <summary>
         /// The scopes to be sent when asking for authorization. Defaults to `user:full`.

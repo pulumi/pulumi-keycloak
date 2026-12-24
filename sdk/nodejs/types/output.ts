@@ -99,6 +99,7 @@ export interface GetRealmSecurityDefenseHeader {
 }
 
 export interface GetRealmSmtpServer {
+    allowUtf8: boolean;
     auths: outputs.GetRealmSmtpServerAuth[];
     envelopeFrom: string;
     from: string;

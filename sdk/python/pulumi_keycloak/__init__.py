@@ -21,6 +21,7 @@ from .generic_role_mapper import *
 from .get_authentication_execution import *
 from .get_authentication_flow import *
 from .get_client_description_converter import *
+from .get_client_scope_assignments import *
 from .get_generic_protocol_mapper import *
 from .get_group import *
 from .get_organization import *
@@ -125,6 +126,14 @@ _utilities.register(
   "fqn": "pulumi_keycloak.authentication",
   "classes": {
    "keycloak:authentication/executionConfig:ExecutionConfig": "ExecutionConfig"
+  }
+ },
+ {
+  "pkg": "keycloak",
+  "mod": "authentication/executionRequirement",
+  "fqn": "pulumi_keycloak.authentication",
+  "classes": {
+   "keycloak:authentication/executionRequirement:ExecutionRequirement": "ExecutionRequirement"
   }
  },
  {

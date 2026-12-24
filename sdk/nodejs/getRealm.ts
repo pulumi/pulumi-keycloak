@@ -48,7 +48,13 @@ export function getRealm(args: GetRealmArgs, opts?: pulumi.InvokeOptions): Promi
  */
 export interface GetRealmArgs {
     attributes?: {[key: string]: string};
+    /**
+     * @deprecated Use the data source `keycloak.ClientScopeAssignments` instead.
+     */
     defaultDefaultClientScopes?: string[];
+    /**
+     * @deprecated Use the data source `keycloak.ClientScopeAssignments` instead.
+     */
     defaultOptionalClientScopes?: string[];
     displayNameHtml?: string;
     internationalizations?: inputs.GetRealmInternationalization[];
@@ -82,7 +88,13 @@ export interface GetRealmResult {
     readonly clientAuthenticationFlow: string;
     readonly clientSessionIdleTimeout: string;
     readonly clientSessionMaxLifespan: string;
+    /**
+     * @deprecated Use the data source `keycloak.ClientScopeAssignments` instead.
+     */
     readonly defaultDefaultClientScopes: string[];
+    /**
+     * @deprecated Use the data source `keycloak.ClientScopeAssignments` instead.
+     */
     readonly defaultOptionalClientScopes: string[];
     readonly defaultSignatureAlgorithm: string;
     readonly directGrantFlow: string;
@@ -173,7 +185,13 @@ export function getRealmOutput(args: GetRealmOutputArgs, opts?: pulumi.InvokeOut
  */
 export interface GetRealmOutputArgs {
     attributes?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * @deprecated Use the data source `keycloak.ClientScopeAssignments` instead.
+     */
     defaultDefaultClientScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * @deprecated Use the data source `keycloak.ClientScopeAssignments` instead.
+     */
     defaultOptionalClientScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     displayNameHtml?: pulumi.Input<string | undefined>;
     internationalizations?: pulumi.Input<pulumi.Input<inputs.GetRealmInternationalizationArgs>[] | undefined>;

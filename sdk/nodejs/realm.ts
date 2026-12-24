@@ -136,8 +136,8 @@ import * as utilities from "./utilities";
  *
  * ## Default Client Scopes
  *
- * - `defaultDefaultClientScopes` - (Optional) A list of default `default client scopes` to be used for client definitions. Defaults to `[]` or keycloak's built-in default `default client-scopes`. Alternatively, manage both assignment sets with `keycloak.ClientScopeAssignments` and omit both scope-assignment fields from this realm resource.
- * - `defaultOptionalClientScopes` - (Optional) A list of default `optional client scopes` to be used for client definitions. Defaults to `[]` or keycloak's built-in default `optional client-scopes`. Do not configure this field or `defaultDefaultClientScopes` alongside a realm-level `keycloak.ClientScopeAssignments` resource; they manage the same assignments and will conflict.
+ * - `defaultDefaultClientScopes` - (Optional) **Deprecated** A list of default `default client scopes` to be used for client definitions. Defaults to `[]` or keycloak's built-in default `default client-scopes`. Use `keycloak.ClientScopeAssignments` instead.
+ * - `defaultOptionalClientScopes` - (Optional) **Deprecated** A list of default `optional client scopes` to be used for client definitions. Defaults to `[]` or keycloak's built-in default `optional client-scopes`. Use `keycloak.ClientScopeAssignments` instead. Do not configure this field or `defaultDefaultClientScopes` alongside a realm-level `keycloak.ClientScopeAssignments` resource; they manage the same assignments and will conflict.
  *
  * ## Import
  *
@@ -212,7 +212,13 @@ export class Realm extends pulumi.CustomResource {
     declare public readonly clientAuthenticationFlow: pulumi.Output<string>;
     declare public readonly clientSessionIdleTimeout: pulumi.Output<string>;
     declare public readonly clientSessionMaxLifespan: pulumi.Output<string>;
+    /**
+     * @deprecated Use the resource `keycloak.ClientScopeAssignments` instead.
+     */
     declare public readonly defaultDefaultClientScopes: pulumi.Output<string[] | undefined>;
+    /**
+     * @deprecated Use the resource `keycloak.ClientScopeAssignments` instead.
+     */
     declare public readonly defaultOptionalClientScopes: pulumi.Output<string[] | undefined>;
     declare public readonly defaultSignatureAlgorithm: pulumi.Output<string | undefined>;
     /**
@@ -472,7 +478,13 @@ export interface RealmState {
     clientAuthenticationFlow?: pulumi.Input<string | undefined>;
     clientSessionIdleTimeout?: pulumi.Input<string | undefined>;
     clientSessionMaxLifespan?: pulumi.Input<string | undefined>;
+    /**
+     * @deprecated Use the resource `keycloak.ClientScopeAssignments` instead.
+     */
     defaultDefaultClientScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * @deprecated Use the resource `keycloak.ClientScopeAssignments` instead.
+     */
     defaultOptionalClientScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     defaultSignatureAlgorithm?: pulumi.Input<string | undefined>;
     /**
@@ -592,7 +604,13 @@ export interface RealmArgs {
     clientAuthenticationFlow?: pulumi.Input<string | undefined>;
     clientSessionIdleTimeout?: pulumi.Input<string | undefined>;
     clientSessionMaxLifespan?: pulumi.Input<string | undefined>;
+    /**
+     * @deprecated Use the resource `keycloak.ClientScopeAssignments` instead.
+     */
     defaultDefaultClientScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * @deprecated Use the resource `keycloak.ClientScopeAssignments` instead.
+     */
     defaultOptionalClientScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     defaultSignatureAlgorithm?: pulumi.Input<string | undefined>;
     /**

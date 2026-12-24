@@ -30,16 +30,36 @@ public final class GetRealmPlainArgs extends com.pulumi.resources.InvokeArgs {
         return Optional.ofNullable(this.attributes);
     }
 
+    /**
+     * @deprecated Use the data source `keycloak.ClientScopeAssignments` instead.
+     * 
+     */
+    @Deprecated
     @Import(name="defaultDefaultClientScopes")
     private @Nullable List<String> defaultDefaultClientScopes;
 
+    /**
+     * @deprecated Use the data source `keycloak.ClientScopeAssignments` instead.
+     * 
+     */
+    @Deprecated
     public Optional<List<String>> defaultDefaultClientScopes() {
         return Optional.ofNullable(this.defaultDefaultClientScopes);
     }
 
+    /**
+     * @deprecated Use the data source `keycloak.ClientScopeAssignments` instead.
+     * 
+     */
+    @Deprecated
     @Import(name="defaultOptionalClientScopes")
     private @Nullable List<String> defaultOptionalClientScopes;
 
+    /**
+     * @deprecated Use the data source `keycloak.ClientScopeAssignments` instead.
+     * 
+     */
+    @Deprecated
     public Optional<List<String>> defaultOptionalClientScopes() {
         return Optional.ofNullable(this.defaultOptionalClientScopes);
     }
@@ -147,20 +167,48 @@ public final class GetRealmPlainArgs extends com.pulumi.resources.InvokeArgs {
             return this;
         }
 
+        /**
+         * @return builder
+         * 
+         * @deprecated Use the data source `keycloak.ClientScopeAssignments` instead.
+         * 
+         */
+        @Deprecated
         public Builder defaultDefaultClientScopes(@Nullable List<String> defaultDefaultClientScopes) {
             $.defaultDefaultClientScopes = defaultDefaultClientScopes;
             return this;
         }
 
+        /**
+         * @return builder
+         * 
+         * @deprecated Use the data source `keycloak.ClientScopeAssignments` instead.
+         * 
+         */
+        @Deprecated
         public Builder defaultDefaultClientScopes(String... defaultDefaultClientScopes) {
             return defaultDefaultClientScopes(List.of(defaultDefaultClientScopes));
         }
 
+        /**
+         * @return builder
+         * 
+         * @deprecated Use the data source `keycloak.ClientScopeAssignments` instead.
+         * 
+         */
+        @Deprecated
         public Builder defaultOptionalClientScopes(@Nullable List<String> defaultOptionalClientScopes) {
             $.defaultOptionalClientScopes = defaultOptionalClientScopes;
             return this;
         }
 
+        /**
+         * @return builder
+         * 
+         * @deprecated Use the data source `keycloak.ClientScopeAssignments` instead.
+         * 
+         */
+        @Deprecated
         public Builder defaultOptionalClientScopes(String... defaultOptionalClientScopes) {
             return defaultOptionalClientScopes(List.of(defaultOptionalClientScopes));
         }

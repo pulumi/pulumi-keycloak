@@ -17,6 +17,13 @@ public final class GetRealmSmtpServer extends com.pulumi.resources.InvokeArgs {
 
     public static final GetRealmSmtpServer Empty = new GetRealmSmtpServer();
 
+    @Import(name="allowUtf8", required=true)
+    private Boolean allowUtf8;
+
+    public Boolean allowUtf8() {
+        return this.allowUtf8;
+    }
+
     @Import(name="auths", required=true)
     private List<GetRealmSmtpServerAuth> auths;
 
@@ -97,6 +104,7 @@ public final class GetRealmSmtpServer extends com.pulumi.resources.InvokeArgs {
     private GetRealmSmtpServer() {}
 
     private GetRealmSmtpServer(GetRealmSmtpServer $) {
+        this.allowUtf8 = $.allowUtf8;
         this.auths = $.auths;
         this.envelopeFrom = $.envelopeFrom;
         this.from = $.from;
@@ -126,6 +134,11 @@ public final class GetRealmSmtpServer extends com.pulumi.resources.InvokeArgs {
 
         public Builder(GetRealmSmtpServer defaults) {
             $ = new GetRealmSmtpServer(Objects.requireNonNull(defaults));
+        }
+
+        public Builder allowUtf8(Boolean allowUtf8) {
+            $.allowUtf8 = allowUtf8;
+            return this;
         }
 
         public Builder auths(List<GetRealmSmtpServerAuth> auths) {
@@ -192,6 +205,9 @@ public final class GetRealmSmtpServer extends com.pulumi.resources.InvokeArgs {
         }
 
         public GetRealmSmtpServer build() {
+            if ($.allowUtf8 == null) {
+                throw new MissingRequiredPropertyException("GetRealmSmtpServer", "allowUtf8");
+            }
             if ($.auths == null) {
                 throw new MissingRequiredPropertyException("GetRealmSmtpServer", "auths");
             }

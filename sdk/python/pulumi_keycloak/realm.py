@@ -134,7 +134,13 @@ class RealmArgs:
         if client_session_max_lifespan is not None:
             pulumi.set(__self__, "client_session_max_lifespan", client_session_max_lifespan)
         if default_default_client_scopes is not None:
+            warnings.warn("""Use the resource `ClientScopeAssignments` instead.""", DeprecationWarning)
+            pulumi.log.warn("""default_default_client_scopes is deprecated: Use the resource `ClientScopeAssignments` instead.""")
+        if default_default_client_scopes is not None:
             pulumi.set(__self__, "default_default_client_scopes", default_default_client_scopes)
+        if default_optional_client_scopes is not None:
+            warnings.warn("""Use the resource `ClientScopeAssignments` instead.""", DeprecationWarning)
+            pulumi.log.warn("""default_optional_client_scopes is deprecated: Use the resource `ClientScopeAssignments` instead.""")
         if default_optional_client_scopes is not None:
             pulumi.set(__self__, "default_optional_client_scopes", default_optional_client_scopes)
         if default_signature_algorithm is not None:
@@ -370,6 +376,7 @@ class RealmArgs:
 
     @_builtins.property
     @pulumi.getter(name="defaultDefaultClientScopes")
+    @_utilities.deprecated("""Use the resource `ClientScopeAssignments` instead.""")
     def default_default_client_scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "default_default_client_scopes")
 
@@ -379,6 +386,7 @@ class RealmArgs:
 
     @_builtins.property
     @pulumi.getter(name="defaultOptionalClientScopes")
+    @_utilities.deprecated("""Use the resource `ClientScopeAssignments` instead.""")
     def default_optional_client_scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "default_optional_client_scopes")
 
@@ -935,7 +943,13 @@ class _RealmState:
         if client_session_max_lifespan is not None:
             pulumi.set(__self__, "client_session_max_lifespan", client_session_max_lifespan)
         if default_default_client_scopes is not None:
+            warnings.warn("""Use the resource `ClientScopeAssignments` instead.""", DeprecationWarning)
+            pulumi.log.warn("""default_default_client_scopes is deprecated: Use the resource `ClientScopeAssignments` instead.""")
+        if default_default_client_scopes is not None:
             pulumi.set(__self__, "default_default_client_scopes", default_default_client_scopes)
+        if default_optional_client_scopes is not None:
+            warnings.warn("""Use the resource `ClientScopeAssignments` instead.""", DeprecationWarning)
+            pulumi.log.warn("""default_optional_client_scopes is deprecated: Use the resource `ClientScopeAssignments` instead.""")
         if default_optional_client_scopes is not None:
             pulumi.set(__self__, "default_optional_client_scopes", default_optional_client_scopes)
         if default_signature_algorithm is not None:
@@ -1171,6 +1185,7 @@ class _RealmState:
 
     @_builtins.property
     @pulumi.getter(name="defaultDefaultClientScopes")
+    @_utilities.deprecated("""Use the resource `ClientScopeAssignments` instead.""")
     def default_default_client_scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "default_default_client_scopes")
 
@@ -1180,6 +1195,7 @@ class _RealmState:
 
     @_builtins.property
     @pulumi.getter(name="defaultOptionalClientScopes")
+    @_utilities.deprecated("""Use the resource `ClientScopeAssignments` instead.""")
     def default_optional_client_scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "default_optional_client_scopes")
 
@@ -1815,8 +1831,8 @@ class Realm(pulumi.CustomResource):
 
         ## Default Client Scopes
 
-        - `default_default_client_scopes` - (Optional) A list of default `default client scopes` to be used for client definitions. Defaults to `[]` or keycloak's built-in default `default client-scopes`. Alternatively, manage both assignment sets with `ClientScopeAssignments` and omit both scope-assignment fields from this realm resource.
-        - `default_optional_client_scopes` - (Optional) A list of default `optional client scopes` to be used for client definitions. Defaults to `[]` or keycloak's built-in default `optional client-scopes`. Do not configure this field or `default_default_client_scopes` alongside a realm-level `ClientScopeAssignments` resource; they manage the same assignments and will conflict.
+        - `default_default_client_scopes` - (Optional) **Deprecated** A list of default `default client scopes` to be used for client definitions. Defaults to `[]` or keycloak's built-in default `default client-scopes`. Use `ClientScopeAssignments` instead.
+        - `default_optional_client_scopes` - (Optional) **Deprecated** A list of default `optional client scopes` to be used for client definitions. Defaults to `[]` or keycloak's built-in default `optional client-scopes`. Use `ClientScopeAssignments` instead. Do not configure this field or `default_default_client_scopes` alongside a realm-level `ClientScopeAssignments` resource; they manage the same assignments and will conflict.
 
         ## Import
 
@@ -1984,8 +2000,8 @@ class Realm(pulumi.CustomResource):
 
         ## Default Client Scopes
 
-        - `default_default_client_scopes` - (Optional) A list of default `default client scopes` to be used for client definitions. Defaults to `[]` or keycloak's built-in default `default client-scopes`. Alternatively, manage both assignment sets with `ClientScopeAssignments` and omit both scope-assignment fields from this realm resource.
-        - `default_optional_client_scopes` - (Optional) A list of default `optional client scopes` to be used for client definitions. Defaults to `[]` or keycloak's built-in default `optional client-scopes`. Do not configure this field or `default_default_client_scopes` alongside a realm-level `ClientScopeAssignments` resource; they manage the same assignments and will conflict.
+        - `default_default_client_scopes` - (Optional) **Deprecated** A list of default `default client scopes` to be used for client definitions. Defaults to `[]` or keycloak's built-in default `default client-scopes`. Use `ClientScopeAssignments` instead.
+        - `default_optional_client_scopes` - (Optional) **Deprecated** A list of default `optional client scopes` to be used for client definitions. Defaults to `[]` or keycloak's built-in default `optional client-scopes`. Use `ClientScopeAssignments` instead. Do not configure this field or `default_default_client_scopes` alongside a realm-level `ClientScopeAssignments` resource; they manage the same assignments and will conflict.
 
         ## Import
 
@@ -2516,11 +2532,13 @@ class Realm(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="defaultDefaultClientScopes")
+    @_utilities.deprecated("""Use the resource `ClientScopeAssignments` instead.""")
     def default_default_client_scopes(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         return pulumi.get(self, "default_default_client_scopes")
 
     @_builtins.property
     @pulumi.getter(name="defaultOptionalClientScopes")
+    @_utilities.deprecated("""Use the resource `ClientScopeAssignments` instead.""")
     def default_optional_client_scopes(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         return pulumi.get(self, "default_optional_client_scopes")
 

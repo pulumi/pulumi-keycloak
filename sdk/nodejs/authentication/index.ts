@@ -20,6 +20,11 @@ export type ExecutionConfig = import("./executionConfig").ExecutionConfig;
 export const ExecutionConfig: typeof import("./executionConfig").ExecutionConfig = null as any;
 utilities.lazyLoad(exports, ["ExecutionConfig"], () => require("./executionConfig"));
 
+export { ExecutionRequirementArgs, ExecutionRequirementState } from "./executionRequirement";
+export type ExecutionRequirement = import("./executionRequirement").ExecutionRequirement;
+export const ExecutionRequirement: typeof import("./executionRequirement").ExecutionRequirement = null as any;
+utilities.lazyLoad(exports, ["ExecutionRequirement"], () => require("./executionRequirement"));
+
 export { FlowArgs, FlowState } from "./flow";
 export type Flow = import("./flow").Flow;
 export const Flow: typeof import("./flow").Flow = null as any;
@@ -46,6 +51,8 @@ const _module = {
                 return new Execution(name, <any>undefined, { urn })
             case "keycloak:authentication/executionConfig:ExecutionConfig":
                 return new ExecutionConfig(name, <any>undefined, { urn })
+            case "keycloak:authentication/executionRequirement:ExecutionRequirement":
+                return new ExecutionRequirement(name, <any>undefined, { urn })
             case "keycloak:authentication/flow:Flow":
                 return new Flow(name, <any>undefined, { urn })
             case "keycloak:authentication/subflow:Subflow":
@@ -58,5 +65,6 @@ const _module = {
 pulumi.runtime.registerResourceModule("keycloak", "authentication/bindings", _module)
 pulumi.runtime.registerResourceModule("keycloak", "authentication/execution", _module)
 pulumi.runtime.registerResourceModule("keycloak", "authentication/executionConfig", _module)
+pulumi.runtime.registerResourceModule("keycloak", "authentication/executionRequirement", _module)
 pulumi.runtime.registerResourceModule("keycloak", "authentication/flow", _module)
 pulumi.runtime.registerResourceModule("keycloak", "authentication/subflow", _module)

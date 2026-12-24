@@ -121,6 +121,7 @@ namespace Pulumi.Keycloak
 
         [Input("defaultDefaultClientScopes")]
         private List<string>? _defaultDefaultClientScopes;
+        [Obsolete(@"Use the data source `keycloak.ClientScopeAssignments` instead.")]
         public List<string> DefaultDefaultClientScopes
         {
             get => _defaultDefaultClientScopes ?? (_defaultDefaultClientScopes = new List<string>());
@@ -129,6 +130,7 @@ namespace Pulumi.Keycloak
 
         [Input("defaultOptionalClientScopes")]
         private List<string>? _defaultOptionalClientScopes;
+        [Obsolete(@"Use the data source `keycloak.ClientScopeAssignments` instead.")]
         public List<string> DefaultOptionalClientScopes
         {
             get => _defaultOptionalClientScopes ?? (_defaultOptionalClientScopes = new List<string>());
@@ -195,6 +197,7 @@ namespace Pulumi.Keycloak
 
         [Input("defaultDefaultClientScopes")]
         private InputList<string>? _defaultDefaultClientScopes;
+        [Obsolete(@"Use the data source `keycloak.ClientScopeAssignments` instead.")]
         public InputList<string> DefaultDefaultClientScopes
         {
             get => _defaultDefaultClientScopes ?? (_defaultDefaultClientScopes = new InputList<string>());
@@ -203,6 +206,7 @@ namespace Pulumi.Keycloak
 
         [Input("defaultOptionalClientScopes")]
         private InputList<string>? _defaultOptionalClientScopes;
+        [Obsolete(@"Use the data source `keycloak.ClientScopeAssignments` instead.")]
         public InputList<string> DefaultOptionalClientScopes
         {
             get => _defaultOptionalClientScopes ?? (_defaultOptionalClientScopes = new InputList<string>());
@@ -276,7 +280,9 @@ namespace Pulumi.Keycloak
         public readonly string ClientAuthenticationFlow;
         public readonly string ClientSessionIdleTimeout;
         public readonly string ClientSessionMaxLifespan;
+        [Obsolete(@"Use the data source `keycloak.ClientScopeAssignments` instead.")]
         public readonly ImmutableArray<string> DefaultDefaultClientScopes;
+        [Obsolete(@"Use the data source `keycloak.ClientScopeAssignments` instead.")]
         public readonly ImmutableArray<string> DefaultOptionalClientScopes;
         public readonly string DefaultSignatureAlgorithm;
         public readonly string DirectGrantFlow;
@@ -462,8 +468,12 @@ namespace Pulumi.Keycloak
             ClientAuthenticationFlow = clientAuthenticationFlow;
             ClientSessionIdleTimeout = clientSessionIdleTimeout;
             ClientSessionMaxLifespan = clientSessionMaxLifespan;
+#pragma warning disable CS0618
             DefaultDefaultClientScopes = defaultDefaultClientScopes;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             DefaultOptionalClientScopes = defaultOptionalClientScopes;
+#pragma warning restore CS0618
             DefaultSignatureAlgorithm = defaultSignatureAlgorithm;
             DirectGrantFlow = directGrantFlow;
             DisplayName = displayName;

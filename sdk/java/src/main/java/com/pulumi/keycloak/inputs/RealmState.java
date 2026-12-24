@@ -154,16 +154,36 @@ public final class RealmState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.clientSessionMaxLifespan);
     }
 
+    /**
+     * @deprecated Use the resource `keycloak.ClientScopeAssignments` instead.
+     * 
+     */
+    @Deprecated
     @Import(name="defaultDefaultClientScopes")
     private @Nullable Output<List<String>> defaultDefaultClientScopes;
 
+    /**
+     * @deprecated Use the resource `keycloak.ClientScopeAssignments` instead.
+     * 
+     */
+    @Deprecated
     public Optional<Output<List<String>>> defaultDefaultClientScopes() {
         return Optional.ofNullable(this.defaultDefaultClientScopes);
     }
 
+    /**
+     * @deprecated Use the resource `keycloak.ClientScopeAssignments` instead.
+     * 
+     */
+    @Deprecated
     @Import(name="defaultOptionalClientScopes")
     private @Nullable Output<List<String>> defaultOptionalClientScopes;
 
+    /**
+     * @deprecated Use the resource `keycloak.ClientScopeAssignments` instead.
+     * 
+     */
+    @Deprecated
     public Optional<Output<List<String>>> defaultOptionalClientScopes() {
         return Optional.ofNullable(this.defaultOptionalClientScopes);
     }
@@ -843,28 +863,70 @@ public final class RealmState extends com.pulumi.resources.ResourceArgs {
             return clientSessionMaxLifespan(Output.of(clientSessionMaxLifespan));
         }
 
+        /**
+         * @return builder
+         * 
+         * @deprecated Use the resource `keycloak.ClientScopeAssignments` instead.
+         * 
+         */
+        @Deprecated
         public Builder defaultDefaultClientScopes(@Nullable Output<List<String>> defaultDefaultClientScopes) {
             $.defaultDefaultClientScopes = defaultDefaultClientScopes;
             return this;
         }
 
+        /**
+         * @return builder
+         * 
+         * @deprecated Use the resource `keycloak.ClientScopeAssignments` instead.
+         * 
+         */
+        @Deprecated
         public Builder defaultDefaultClientScopes(List<String> defaultDefaultClientScopes) {
             return defaultDefaultClientScopes(Output.of(defaultDefaultClientScopes));
         }
 
+        /**
+         * @return builder
+         * 
+         * @deprecated Use the resource `keycloak.ClientScopeAssignments` instead.
+         * 
+         */
+        @Deprecated
         public Builder defaultDefaultClientScopes(String... defaultDefaultClientScopes) {
             return defaultDefaultClientScopes(List.of(defaultDefaultClientScopes));
         }
 
+        /**
+         * @return builder
+         * 
+         * @deprecated Use the resource `keycloak.ClientScopeAssignments` instead.
+         * 
+         */
+        @Deprecated
         public Builder defaultOptionalClientScopes(@Nullable Output<List<String>> defaultOptionalClientScopes) {
             $.defaultOptionalClientScopes = defaultOptionalClientScopes;
             return this;
         }
 
+        /**
+         * @return builder
+         * 
+         * @deprecated Use the resource `keycloak.ClientScopeAssignments` instead.
+         * 
+         */
+        @Deprecated
         public Builder defaultOptionalClientScopes(List<String> defaultOptionalClientScopes) {
             return defaultOptionalClientScopes(Output.of(defaultOptionalClientScopes));
         }
 
+        /**
+         * @return builder
+         * 
+         * @deprecated Use the resource `keycloak.ClientScopeAssignments` instead.
+         * 
+         */
+        @Deprecated
         public Builder defaultOptionalClientScopes(String... defaultOptionalClientScopes) {
             return defaultOptionalClientScopes(List.of(defaultOptionalClientScopes));
         }

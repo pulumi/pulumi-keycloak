@@ -105,7 +105,7 @@ namespace Pulumi.Keycloak
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+        /// An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
         /// </summary>
         [Output("priority")]
         public Output<int> Priority { get; private set; } = null!;
@@ -205,7 +205,7 @@ namespace Pulumi.Keycloak
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+        /// An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
         /// </summary>
         [Input("priority")]
         public Input<int>? Priority { get; set; }
@@ -267,7 +267,7 @@ namespace Pulumi.Keycloak
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// An integer to specify the running order of required actions with lower numbers meaning higher precedence.
+        /// An integer to specify the running order of required actions with lower numbers meaning higher precedence. If not set, the required action keeps its current priority.
         /// </summary>
         [Input("priority")]
         public Input<int>? Priority { get; set; }

@@ -17,6 +17,9 @@ import (
 // Like authentication flows, authentication subflows are containers for authentication executions.
 // As its name implies, an authentication subflow is contained in an authentication flow.
 //
+// This resource always creates a new subflow. To change the requirement of one that already exists, for example in a built-in flow, use
+// `authentication.ExecutionRequirement`.
+//
 // ## Example Usage
 //
 // ```go

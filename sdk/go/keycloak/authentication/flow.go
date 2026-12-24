@@ -64,7 +64,7 @@ import (
 // ### Copying a built-in flow, then restructuring it
 //
 // Built-in flows (such as `browser`, `direct grant`, `registration`, `first broker login`, `clients`, and `docker auth`) can have
-// the `requirement` of their *existing* executions configured freely (that part already works against the built-in flow itself),
+// the `requirement` of their *existing* executions configured freely (see `authentication.ExecutionRequirement`),
 // but Keycloak rejects any attempt to restructure them - adding a new execution, removing one, or adding a subflow all fail with
 // errors like `It is illegal to add execution to a built in flow`. Copying the flow with `copyFrom` removes that restriction:
 // the copy includes all of the source flow's executions and subflows, and - unlike the original - is not built-in, so executions

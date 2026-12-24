@@ -59,8 +59,10 @@ func LookupRealm(ctx *pulumi.Context, args *LookupRealmArgs, opts ...pulumi.Invo
 
 // A collection of arguments for invoking getRealm.
 type LookupRealmArgs struct {
-	Attributes                  map[string]string              `pulumi:"attributes"`
-	DefaultDefaultClientScopes  []string                       `pulumi:"defaultDefaultClientScopes"`
+	Attributes map[string]string `pulumi:"attributes"`
+	// Deprecated: Use the data source `ClientScopeAssignments` instead.
+	DefaultDefaultClientScopes []string `pulumi:"defaultDefaultClientScopes"`
+	// Deprecated: Use the data source `ClientScopeAssignments` instead.
 	DefaultOptionalClientScopes []string                       `pulumi:"defaultOptionalClientScopes"`
 	DisplayNameHtml             *string                        `pulumi:"displayNameHtml"`
 	Internationalizations       []GetRealmInternationalization `pulumi:"internationalizations"`
@@ -90,18 +92,20 @@ type LookupRealmResult struct {
 	ClientAuthenticationFlow            string            `pulumi:"clientAuthenticationFlow"`
 	ClientSessionIdleTimeout            string            `pulumi:"clientSessionIdleTimeout"`
 	ClientSessionMaxLifespan            string            `pulumi:"clientSessionMaxLifespan"`
-	DefaultDefaultClientScopes          []string          `pulumi:"defaultDefaultClientScopes"`
-	DefaultOptionalClientScopes         []string          `pulumi:"defaultOptionalClientScopes"`
-	DefaultSignatureAlgorithm           string            `pulumi:"defaultSignatureAlgorithm"`
-	DirectGrantFlow                     string            `pulumi:"directGrantFlow"`
-	DisplayName                         string            `pulumi:"displayName"`
-	DisplayNameHtml                     *string           `pulumi:"displayNameHtml"`
-	DockerAuthenticationFlow            string            `pulumi:"dockerAuthenticationFlow"`
-	DuplicateEmailsAllowed              bool              `pulumi:"duplicateEmailsAllowed"`
-	EditUsernameAllowed                 bool              `pulumi:"editUsernameAllowed"`
-	EmailTheme                          string            `pulumi:"emailTheme"`
-	Enabled                             bool              `pulumi:"enabled"`
-	FirstBrokerLoginFlow                string            `pulumi:"firstBrokerLoginFlow"`
+	// Deprecated: Use the data source `ClientScopeAssignments` instead.
+	DefaultDefaultClientScopes []string `pulumi:"defaultDefaultClientScopes"`
+	// Deprecated: Use the data source `ClientScopeAssignments` instead.
+	DefaultOptionalClientScopes []string `pulumi:"defaultOptionalClientScopes"`
+	DefaultSignatureAlgorithm   string   `pulumi:"defaultSignatureAlgorithm"`
+	DirectGrantFlow             string   `pulumi:"directGrantFlow"`
+	DisplayName                 string   `pulumi:"displayName"`
+	DisplayNameHtml             *string  `pulumi:"displayNameHtml"`
+	DockerAuthenticationFlow    string   `pulumi:"dockerAuthenticationFlow"`
+	DuplicateEmailsAllowed      bool     `pulumi:"duplicateEmailsAllowed"`
+	EditUsernameAllowed         bool     `pulumi:"editUsernameAllowed"`
+	EmailTheme                  string   `pulumi:"emailTheme"`
+	Enabled                     bool     `pulumi:"enabled"`
+	FirstBrokerLoginFlow        string   `pulumi:"firstBrokerLoginFlow"`
 	// The provider-assigned unique ID for this managed resource.
 	Id                               string                             `pulumi:"id"`
 	InternalId                       string                             `pulumi:"internalId"`
@@ -145,8 +149,10 @@ func LookupRealmOutput(ctx *pulumi.Context, args LookupRealmOutputArgs, opts ...
 
 // A collection of arguments for invoking getRealm.
 type LookupRealmOutputArgs struct {
-	Attributes                  pulumi.StringMapInput                  `pulumi:"attributes"`
-	DefaultDefaultClientScopes  pulumi.StringArrayInput                `pulumi:"defaultDefaultClientScopes"`
+	Attributes pulumi.StringMapInput `pulumi:"attributes"`
+	// Deprecated: Use the data source `ClientScopeAssignments` instead.
+	DefaultDefaultClientScopes pulumi.StringArrayInput `pulumi:"defaultDefaultClientScopes"`
+	// Deprecated: Use the data source `ClientScopeAssignments` instead.
 	DefaultOptionalClientScopes pulumi.StringArrayInput                `pulumi:"defaultOptionalClientScopes"`
 	DisplayNameHtml             pulumi.StringPtrInput                  `pulumi:"displayNameHtml"`
 	Internationalizations       GetRealmInternationalizationArrayInput `pulumi:"internationalizations"`
@@ -238,10 +244,12 @@ func (o LookupRealmResultOutput) ClientSessionMaxLifespan() pulumi.StringOutput 
 	return o.ApplyT(func(v LookupRealmResult) string { return v.ClientSessionMaxLifespan }).(pulumi.StringOutput)
 }
 
+// Deprecated: Use the data source `ClientScopeAssignments` instead.
 func (o LookupRealmResultOutput) DefaultDefaultClientScopes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupRealmResult) []string { return v.DefaultDefaultClientScopes }).(pulumi.StringArrayOutput)
 }
 
+// Deprecated: Use the data source `ClientScopeAssignments` instead.
 func (o LookupRealmResultOutput) DefaultOptionalClientScopes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupRealmResult) []string { return v.DefaultOptionalClientScopes }).(pulumi.StringArrayOutput)
 }
